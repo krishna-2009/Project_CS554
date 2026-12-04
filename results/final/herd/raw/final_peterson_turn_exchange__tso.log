@@ -1,0 +1,17 @@
+Test final_peterson_turn_exchange Allowed
+States 7
+0:EAX=0; 0:EBX=0; 1:EAX=1; 1:EBX=0;
+0:EAX=0; 0:EBX=1; 1:EAX=1; 1:EBX=0;
+0:EAX=1; 0:EBX=0; 1:EAX=1; 1:EBX=0;
+0:EAX=1; 0:EBX=1; 1:EAX=0; 1:EBX=0;
+0:EAX=1; 0:EBX=1; 1:EAX=0; 1:EBX=1;
+0:EAX=1; 0:EBX=1; 1:EAX=1; 1:EBX=0;
+0:EAX=1; 0:EBX=1; 1:EAX=1; 1:EBX=1;
+No
+Witnesses
+Positive: 0 Negative: 10
+Condition exists ((0:EAX=0 \/ 0:EBX=0) /\ (1:EAX=0 \/ 1:EBX=1))
+Observation final_peterson_turn_exchange Never 0 10
+Time final_peterson_turn_exchange 0.03
+Hash=7ddf2ae90000feff09c8944884df9d44
+

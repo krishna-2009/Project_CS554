@@ -1,0 +1,22 @@
+Test final_peterson_plain Allowed
+States 12
+0:EAX=0; 0:EBX=0; 1:EAX=0; 1:EBX=0;
+0:EAX=0; 0:EBX=0; 1:EAX=1; 1:EBX=0;
+0:EAX=0; 0:EBX=1; 1:EAX=0; 1:EBX=0;
+0:EAX=0; 0:EBX=1; 1:EAX=0; 1:EBX=1;
+0:EAX=0; 0:EBX=1; 1:EAX=1; 1:EBX=0;
+0:EAX=0; 0:EBX=1; 1:EAX=1; 1:EBX=1;
+0:EAX=1; 0:EBX=0; 1:EAX=0; 1:EBX=0;
+0:EAX=1; 0:EBX=0; 1:EAX=1; 1:EBX=0;
+0:EAX=1; 0:EBX=1; 1:EAX=0; 1:EBX=0;
+0:EAX=1; 0:EBX=1; 1:EAX=0; 1:EBX=1;
+0:EAX=1; 0:EBX=1; 1:EAX=1; 1:EBX=0;
+0:EAX=1; 0:EBX=1; 1:EAX=1; 1:EBX=1;
+Ok
+Witnesses
+Positive: 6 Negative: 10
+Condition exists ((0:EAX=0 \/ 0:EBX=0) /\ (1:EAX=0 \/ 1:EBX=1))
+Observation final_peterson_plain Sometimes 6 10
+Time final_peterson_plain 0.01
+Hash=323ff3951c521424c8aa6b7baffc81cd
+

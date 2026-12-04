@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package project sources, results, and the check-in report."""
+"""Package project sources, results, and reports."""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -30,8 +30,13 @@ def included(path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--output", type=Path, default=ROOT / "submission/CS554_CheckIn_Project.zip")
+    ap.add_argument("--final", action="store_true", help="package the final submission")
+    ap.add_argument("--output", type=Path, help="override the archive location")
     args = ap.parse_args()
+    archive_name = "CS554_Final_Project.zip" if args.final else "CS554_CheckIn_Project.zip"
+    output = args.output or ROOT / "submission" / archive_name
+    if args.final and not (ROOT / "report/final.pdf").is_file():
+        raise SystemExit("Missing report/final.pdf; run make final first")
     subprocess.run([sys.executable, str(ROOT / "scripts/run_experiments.py"), "--tables-only"], check=True)
     if not (ROOT / "report/checkin.pdf").is_file():
         raise SystemExit("Missing report/checkin.pdf; run make checkin first")
@@ -39,11 +44,11 @@ def main():
     manifest = ROOT / "MANIFEST.sha256"
     manifest.write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(ROOT).as_posix()}\n" for p in files))
     files.append(manifest)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(args.output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for p in files:
             archive.write(p, Path("cs554-project") / p.relative_to(ROOT))
-    print(f"Created {args.output}: {len(files)} files, {args.output.stat().st_size:,} bytes")
+    print(f"Created {output}: {len(files)} files, {output.stat().st_size:,} bytes")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2211 @@
+{
+  "tool": "herd7",
+  "version": "7.58, Rev: 1ca343e16a2038e406d1ac674e7e3a1b722b36c7",
+  "runs": [
+    {
+      "model": "sc",
+      "test": "final_peterson_plain",
+      "source": "litmus/final_peterson_plain.litmus",
+      "registers": [
+        "0:EAX",
+        "0:EBX",
+        "1:EAX",
+        "1:EBX"
+      ],
+      "states": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "state_count": 7,
+      "bad_states": [],
+      "positive": 0,
+      "negative": 8,
+      "observation": "Never",
+      "raw_log": "results/final/herd/raw/final_peterson_plain__sc.log",
+      "witness_graph": null,
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/sc.cat",
+        "litmus/final_peterson_plain.litmus"
+      ]
+    },
+    {
+      "model": "tso",
+      "test": "final_peterson_plain",
+      "source": "litmus/final_peterson_plain.litmus",
+      "registers": [
+        "0:EAX",
+        "0:EBX",
+        "1:EAX",
+        "1:EBX"
+      ],
+      "states": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "state_count": 12,
+      "bad_states": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "positive": 6,
+      "negative": 10,
+      "observation": "Sometimes",
+      "raw_log": "results/final/herd/raw/final_peterson_plain__tso.log",
+      "witness_graph": "results/final/herd/graphs/tso/final_peterson_plain.dot",
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/tso.cat",
+        "-show",
+        "prop",
+        "-o",
+        "results/final/herd/graphs/tso",
+        "litmus/final_peterson_plain.litmus"
+      ]
+    },
+    {
+      "model": "ra",
+      "test": "final_peterson_plain",
+      "source": "litmus/final_peterson_plain.litmus",
+      "registers": [
+        "0:EAX",
+        "0:EBX",
+        "1:EAX",
+        "1:EBX"
+      ],
+      "states": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "state_count": 12,
+      "bad_states": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "positive": 6,
+      "negative": 10,
+      "observation": "Sometimes",
+      "raw_log": "results/final/herd/raw/final_peterson_plain__ra.log",
+      "witness_graph": null,
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/ra.cat",
+        "litmus/final_peterson_plain.litmus"
+      ]
+    },
+    {
+      "model": "sra",
+      "test": "final_peterson_plain",
+      "source": "litmus/final_peterson_plain.litmus",
+      "registers": [
+        "0:EAX",
+        "0:EBX",
+        "1:EAX",
+        "1:EBX"
+      ],
+      "states": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "state_count": 12,
+      "bad_states": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "positive": 6,
+      "negative": 10,
+      "observation": "Sometimes",
+      "raw_log": "results/final/herd/raw/final_peterson_plain__sra.log",
+      "witness_graph": null,
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/sra.cat",
+        "litmus/final_peterson_plain.litmus"
+      ]
+    },
+    {
+      "model": "sc",
+      "test": "final_peterson_shared_dummy",
+      "source": "litmus/final_peterson_shared_dummy.litmus",
+      "registers": [
+        "0:EAX",
+        "0:EBX",
+        "1:EAX",
+        "1:EBX"
+      ],
+      "states": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "state_count": 7,
+      "bad_states": [],
+      "positive": 0,
+      "negative": 14,
+      "observation": "Never",
+      "raw_log": "results/final/herd/raw/final_peterson_shared_dummy__sc.log",
+      "witness_graph": null,
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/sc.cat",
+        "litmus/final_peterson_shared_dummy.litmus"
+      ]
+    },
+    {
+      "model": "tso",
+      "test": "final_peterson_shared_dummy",
+      "source": "litmus/final_peterson_shared_dummy.litmus",
+      "registers": [
+        "0:EAX",
+        "0:EBX",
+        "1:EAX",
+        "1:EBX"
+      ],
+      "states": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "state_count": 7,
+      "bad_states": [],
+      "positive": 0,
+      "negative": 14,
+      "observation": "Never",
+      "raw_log": "results/final/herd/raw/final_peterson_shared_dummy__tso.log",
+      "witness_graph": null,
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/tso.cat",
+        "litmus/final_peterson_shared_dummy.litmus"
+      ]
+    },
+    {
+      "model": "ra",
+      "test": "final_peterson_shared_dummy",
+      "source": "litmus/final_peterson_shared_dummy.litmus",
+      "registers": [
+        "0:EAX",
+        "0:EBX",
+        "1:EAX",
+        "1:EBX"
+      ],
+      "states": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "state_count": 9,
+      "bad_states": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "positive": 2,
+      "negative": 10,
+      "observation": "Sometimes",
+      "raw_log": "results/final/herd/raw/final_peterson_shared_dummy__ra.log",
+      "witness_graph": "results/final/herd/graphs/ra/final_peterson_shared_dummy.dot",
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/ra.cat",
+        "-show",
+        "prop",
+        "-o",
+        "results/final/herd/graphs/ra",
+        "litmus/final_peterson_shared_dummy.litmus"
+      ]
+    },
+    {
+      "model": "sra",
+      "test": "final_peterson_shared_dummy",
+      "source": "litmus/final_peterson_shared_dummy.litmus",
+      "registers": [
+        "0:EAX",
+        "0:EBX",
+        "1:EAX",
+        "1:EBX"
+      ],
+      "states": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "state_count": 9,
+      "bad_states": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "positive": 2,
+      "negative": 10,
+      "observation": "Sometimes",
+      "raw_log": "results/final/herd/raw/final_peterson_shared_dummy__sra.log",
+      "witness_graph": "results/final/herd/graphs/sra/final_peterson_shared_dummy.dot",
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/sra.cat",
+        "-show",
+        "prop",
+        "-o",
+        "results/final/herd/graphs/sra",
+        "litmus/final_peterson_shared_dummy.litmus"
+      ]
+    },
+    {
+      "model": "sc",
+      "test": "final_peterson_turn_exchange",
+      "source": "litmus/final_peterson_turn_exchange.litmus",
+      "registers": [
+        "0:EAX",
+        "0:EBX",
+        "1:EAX",
+        "1:EBX"
+      ],
+      "states": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "state_count": 7,
+      "bad_states": [],
+      "positive": 0,
+      "negative": 10,
+      "observation": "Never",
+      "raw_log": "results/final/herd/raw/final_peterson_turn_exchange__sc.log",
+      "witness_graph": null,
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/sc.cat",
+        "litmus/final_peterson_turn_exchange.litmus"
+      ]
+    },
+    {
+      "model": "tso",
+      "test": "final_peterson_turn_exchange",
+      "source": "litmus/final_peterson_turn_exchange.litmus",
+      "registers": [
+        "0:EAX",
+        "0:EBX",
+        "1:EAX",
+        "1:EBX"
+      ],
+      "states": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "state_count": 7,
+      "bad_states": [],
+      "positive": 0,
+      "negative": 10,
+      "observation": "Never",
+      "raw_log": "results/final/herd/raw/final_peterson_turn_exchange__tso.log",
+      "witness_graph": null,
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/tso.cat",
+        "litmus/final_peterson_turn_exchange.litmus"
+      ]
+    },
+    {
+      "model": "ra",
+      "test": "final_peterson_turn_exchange",
+      "source": "litmus/final_peterson_turn_exchange.litmus",
+      "registers": [
+        "0:EAX",
+        "0:EBX",
+        "1:EAX",
+        "1:EBX"
+      ],
+      "states": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "state_count": 7,
+      "bad_states": [],
+      "positive": 0,
+      "negative": 8,
+      "observation": "Never",
+      "raw_log": "results/final/herd/raw/final_peterson_turn_exchange__ra.log",
+      "witness_graph": null,
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/ra.cat",
+        "litmus/final_peterson_turn_exchange.litmus"
+      ]
+    },
+    {
+      "model": "sra",
+      "test": "final_peterson_turn_exchange",
+      "source": "litmus/final_peterson_turn_exchange.litmus",
+      "registers": [
+        "0:EAX",
+        "0:EBX",
+        "1:EAX",
+        "1:EBX"
+      ],
+      "states": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "state_count": 7,
+      "bad_states": [],
+      "positive": 0,
+      "negative": 8,
+      "observation": "Never",
+      "raw_log": "results/final/herd/raw/final_peterson_turn_exchange__sra.log",
+      "witness_graph": null,
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/sra.cat",
+        "litmus/final_peterson_turn_exchange.litmus"
+      ]
+    },
+    {
+      "model": "sc",
+      "test": "final_sb_shared_dummy",
+      "source": "litmus/final_sb_shared_dummy.litmus",
+      "registers": [
+        "0:EAX",
+        "1:EAX"
+      ],
+      "states": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "state_count": 3,
+      "bad_states": [],
+      "positive": 0,
+      "negative": 6,
+      "observation": "Never",
+      "raw_log": "results/final/herd/raw/final_sb_shared_dummy__sc.log",
+      "witness_graph": null,
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/sc.cat",
+        "litmus/final_sb_shared_dummy.litmus"
+      ]
+    },
+    {
+      "model": "tso",
+      "test": "final_sb_shared_dummy",
+      "source": "litmus/final_sb_shared_dummy.litmus",
+      "registers": [
+        "0:EAX",
+        "1:EAX"
+      ],
+      "states": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "state_count": 3,
+      "bad_states": [],
+      "positive": 0,
+      "negative": 6,
+      "observation": "Never",
+      "raw_log": "results/final/herd/raw/final_sb_shared_dummy__tso.log",
+      "witness_graph": null,
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/tso.cat",
+        "litmus/final_sb_shared_dummy.litmus"
+      ]
+    },
+    {
+      "model": "ra",
+      "test": "final_sb_shared_dummy",
+      "source": "litmus/final_sb_shared_dummy.litmus",
+      "registers": [
+        "0:EAX",
+        "1:EAX"
+      ],
+      "states": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "state_count": 3,
+      "bad_states": [],
+      "positive": 0,
+      "negative": 4,
+      "observation": "Never",
+      "raw_log": "results/final/herd/raw/final_sb_shared_dummy__ra.log",
+      "witness_graph": null,
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/ra.cat",
+        "litmus/final_sb_shared_dummy.litmus"
+      ]
+    },
+    {
+      "model": "sra",
+      "test": "final_sb_shared_dummy",
+      "source": "litmus/final_sb_shared_dummy.litmus",
+      "registers": [
+        "0:EAX",
+        "1:EAX"
+      ],
+      "states": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "state_count": 3,
+      "bad_states": [],
+      "positive": 0,
+      "negative": 4,
+      "observation": "Never",
+      "raw_log": "results/final/herd/raw/final_sb_shared_dummy__sra.log",
+      "witness_graph": null,
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/sra.cat",
+        "litmus/final_sb_shared_dummy.litmus"
+      ]
+    },
+    {
+      "model": "sc",
+      "test": "final_sb_disjoint_dummy",
+      "source": "litmus/final_sb_disjoint_dummy.litmus",
+      "registers": [
+        "0:EAX",
+        "1:EAX"
+      ],
+      "states": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "state_count": 3,
+      "bad_states": [],
+      "positive": 0,
+      "negative": 3,
+      "observation": "Never",
+      "raw_log": "results/final/herd/raw/final_sb_disjoint_dummy__sc.log",
+      "witness_graph": null,
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/sc.cat",
+        "litmus/final_sb_disjoint_dummy.litmus"
+      ]
+    },
+    {
+      "model": "tso",
+      "test": "final_sb_disjoint_dummy",
+      "source": "litmus/final_sb_disjoint_dummy.litmus",
+      "registers": [
+        "0:EAX",
+        "1:EAX"
+      ],
+      "states": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "state_count": 3,
+      "bad_states": [],
+      "positive": 0,
+      "negative": 3,
+      "observation": "Never",
+      "raw_log": "results/final/herd/raw/final_sb_disjoint_dummy__tso.log",
+      "witness_graph": null,
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/tso.cat",
+        "litmus/final_sb_disjoint_dummy.litmus"
+      ]
+    },
+    {
+      "model": "ra",
+      "test": "final_sb_disjoint_dummy",
+      "source": "litmus/final_sb_disjoint_dummy.litmus",
+      "registers": [
+        "0:EAX",
+        "1:EAX"
+      ],
+      "states": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "state_count": 4,
+      "bad_states": [
+        [
+          0,
+          0
+        ]
+      ],
+      "positive": 1,
+      "negative": 3,
+      "observation": "Sometimes",
+      "raw_log": "results/final/herd/raw/final_sb_disjoint_dummy__ra.log",
+      "witness_graph": "results/final/herd/graphs/ra/final_sb_disjoint_dummy.dot",
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/ra.cat",
+        "-show",
+        "prop",
+        "-o",
+        "results/final/herd/graphs/ra",
+        "litmus/final_sb_disjoint_dummy.litmus"
+      ]
+    },
+    {
+      "model": "sra",
+      "test": "final_sb_disjoint_dummy",
+      "source": "litmus/final_sb_disjoint_dummy.litmus",
+      "registers": [
+        "0:EAX",
+        "1:EAX"
+      ],
+      "states": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "state_count": 4,
+      "bad_states": [
+        [
+          0,
+          0
+        ]
+      ],
+      "positive": 1,
+      "negative": 3,
+      "observation": "Sometimes",
+      "raw_log": "results/final/herd/raw/final_sb_disjoint_dummy__sra.log",
+      "witness_graph": "results/final/herd/graphs/sra/final_sb_disjoint_dummy.dot",
+      "command": [
+        "herd7",
+        "-I",
+        "vendor/herdtools7/herd/libdir",
+        "-I",
+        "models",
+        "-model",
+        "models/sra.cat",
+        "-show",
+        "prop",
+        "-o",
+        "results/final/herd/graphs/sra",
+        "litmus/final_sb_disjoint_dummy.litmus"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "test": "final_peterson_plain",
+      "baseline": "final_peterson_plain",
+      "baseline_model": "sc",
+      "model": "sc",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_plain",
+      "baseline": "final_peterson_plain",
+      "baseline_model": "sc",
+      "model": "tso",
+      "equal": false,
+      "strict_superset": true,
+      "extra_states": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_plain",
+      "baseline": "final_peterson_plain",
+      "baseline_model": "sc",
+      "model": "ra",
+      "equal": false,
+      "strict_superset": true,
+      "extra_states": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_plain",
+      "baseline": "final_peterson_plain",
+      "baseline_model": "sc",
+      "model": "sra",
+      "equal": false,
+      "strict_superset": true,
+      "extra_states": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_shared_dummy",
+      "baseline": "final_peterson_shared_dummy",
+      "baseline_model": "sc",
+      "model": "sc",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_shared_dummy",
+      "baseline": "final_peterson_shared_dummy",
+      "baseline_model": "sc",
+      "model": "tso",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_shared_dummy",
+      "baseline": "final_peterson_shared_dummy",
+      "baseline_model": "sc",
+      "model": "ra",
+      "equal": false,
+      "strict_superset": true,
+      "extra_states": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_shared_dummy",
+      "baseline": "final_peterson_shared_dummy",
+      "baseline_model": "sc",
+      "model": "sra",
+      "equal": false,
+      "strict_superset": true,
+      "extra_states": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_turn_exchange",
+      "baseline": "final_peterson_turn_exchange",
+      "baseline_model": "sc",
+      "model": "sc",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_turn_exchange",
+      "baseline": "final_peterson_turn_exchange",
+      "baseline_model": "sc",
+      "model": "tso",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_turn_exchange",
+      "baseline": "final_peterson_turn_exchange",
+      "baseline_model": "sc",
+      "model": "ra",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_turn_exchange",
+      "baseline": "final_peterson_turn_exchange",
+      "baseline_model": "sc",
+      "model": "sra",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    },
+    {
+      "test": "final_sb_shared_dummy",
+      "baseline": "final_sb_shared_dummy",
+      "baseline_model": "sc",
+      "model": "sc",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    },
+    {
+      "test": "final_sb_shared_dummy",
+      "baseline": "final_sb_shared_dummy",
+      "baseline_model": "sc",
+      "model": "tso",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    },
+    {
+      "test": "final_sb_shared_dummy",
+      "baseline": "final_sb_shared_dummy",
+      "baseline_model": "sc",
+      "model": "ra",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    },
+    {
+      "test": "final_sb_shared_dummy",
+      "baseline": "final_sb_shared_dummy",
+      "baseline_model": "sc",
+      "model": "sra",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    },
+    {
+      "test": "final_sb_disjoint_dummy",
+      "baseline": "final_sb_disjoint_dummy",
+      "baseline_model": "sc",
+      "model": "sc",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    },
+    {
+      "test": "final_sb_disjoint_dummy",
+      "baseline": "final_sb_disjoint_dummy",
+      "baseline_model": "sc",
+      "model": "tso",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    },
+    {
+      "test": "final_sb_disjoint_dummy",
+      "baseline": "final_sb_disjoint_dummy",
+      "baseline_model": "sc",
+      "model": "ra",
+      "equal": false,
+      "strict_superset": true,
+      "extra_states": [
+        [
+          0,
+          0
+        ]
+      ],
+      "missing_states": []
+    },
+    {
+      "test": "final_sb_disjoint_dummy",
+      "baseline": "final_sb_disjoint_dummy",
+      "baseline_model": "sc",
+      "model": "sra",
+      "equal": false,
+      "strict_superset": true,
+      "extra_states": [
+        [
+          0,
+          0
+        ]
+      ],
+      "missing_states": []
+    }
+  ],
+  "against_plain_sc": [
+    {
+      "test": "final_peterson_plain",
+      "baseline": "final_peterson_plain",
+      "baseline_model": "sc",
+      "model": "sc",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_plain",
+      "baseline": "final_peterson_plain",
+      "baseline_model": "sc",
+      "model": "tso",
+      "equal": false,
+      "strict_superset": true,
+      "extra_states": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_plain",
+      "baseline": "final_peterson_plain",
+      "baseline_model": "sc",
+      "model": "ra",
+      "equal": false,
+      "strict_superset": true,
+      "extra_states": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_plain",
+      "baseline": "final_peterson_plain",
+      "baseline_model": "sc",
+      "model": "sra",
+      "equal": false,
+      "strict_superset": true,
+      "extra_states": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_shared_dummy",
+      "baseline": "final_peterson_plain",
+      "baseline_model": "sc",
+      "model": "sc",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_shared_dummy",
+      "baseline": "final_peterson_plain",
+      "baseline_model": "sc",
+      "model": "tso",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_shared_dummy",
+      "baseline": "final_peterson_plain",
+      "baseline_model": "sc",
+      "model": "ra",
+      "equal": false,
+      "strict_superset": true,
+      "extra_states": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_shared_dummy",
+      "baseline": "final_peterson_plain",
+      "baseline_model": "sc",
+      "model": "sra",
+      "equal": false,
+      "strict_superset": true,
+      "extra_states": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_turn_exchange",
+      "baseline": "final_peterson_plain",
+      "baseline_model": "sc",
+      "model": "sc",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_turn_exchange",
+      "baseline": "final_peterson_plain",
+      "baseline_model": "sc",
+      "model": "tso",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_turn_exchange",
+      "baseline": "final_peterson_plain",
+      "baseline_model": "sc",
+      "model": "ra",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    },
+    {
+      "test": "final_peterson_turn_exchange",
+      "baseline": "final_peterson_plain",
+      "baseline_model": "sc",
+      "model": "sra",
+      "equal": true,
+      "strict_superset": false,
+      "extra_states": [],
+      "missing_states": []
+    }
+  ],
+  "predictions": [
+    {
+      "id": "final_peterson_plain__sc__vs_matched_sc",
+      "expected": "equal",
+      "passed": true
+    },
+    {
+      "id": "final_peterson_plain__tso__vs_matched_sc",
+      "expected": "strict_superset",
+      "passed": true
+    },
+    {
+      "id": "final_peterson_plain__ra__vs_matched_sc",
+      "expected": "strict_superset",
+      "passed": true
+    },
+    {
+      "id": "final_peterson_plain__sra__vs_matched_sc",
+      "expected": "strict_superset",
+      "passed": true
+    },
+    {
+      "id": "final_peterson_shared_dummy__sc__vs_matched_sc",
+      "expected": "equal",
+      "passed": true
+    },
+    {
+      "id": "final_peterson_shared_dummy__tso__vs_matched_sc",
+      "expected": "equal",
+      "passed": true
+    },
+    {
+      "id": "final_peterson_shared_dummy__ra__vs_matched_sc",
+      "expected": "strict_superset",
+      "passed": true
+    },
+    {
+      "id": "final_peterson_shared_dummy__sra__vs_matched_sc",
+      "expected": "strict_superset",
+      "passed": true
+    },
+    {
+      "id": "final_peterson_turn_exchange__sc__vs_matched_sc",
+      "expected": "equal",
+      "passed": true
+    },
+    {
+      "id": "final_peterson_turn_exchange__sc__vs_plain_sc",
+      "expected": "equal",
+      "passed": true
+    },
+    {
+      "id": "final_peterson_turn_exchange__tso__vs_matched_sc",
+      "expected": "equal",
+      "passed": true
+    },
+    {
+      "id": "final_peterson_turn_exchange__tso__vs_plain_sc",
+      "expected": "equal",
+      "passed": true
+    },
+    {
+      "id": "final_peterson_turn_exchange__ra__vs_matched_sc",
+      "expected": "equal",
+      "passed": true
+    },
+    {
+      "id": "final_peterson_turn_exchange__ra__vs_plain_sc",
+      "expected": "equal",
+      "passed": true
+    },
+    {
+      "id": "final_peterson_turn_exchange__sra__vs_matched_sc",
+      "expected": "equal",
+      "passed": true
+    },
+    {
+      "id": "final_peterson_turn_exchange__sra__vs_plain_sc",
+      "expected": "equal",
+      "passed": true
+    },
+    {
+      "id": "final_sb_shared_dummy__sc__vs_matched_sc",
+      "expected": "equal",
+      "passed": true
+    },
+    {
+      "id": "final_sb_shared_dummy__sc__both_zero",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "final_sb_shared_dummy__tso__vs_matched_sc",
+      "expected": "equal",
+      "passed": true
+    },
+    {
+      "id": "final_sb_shared_dummy__tso__both_zero",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "final_sb_shared_dummy__ra__vs_matched_sc",
+      "expected": "equal",
+      "passed": true
+    },
+    {
+      "id": "final_sb_shared_dummy__ra__both_zero",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "final_sb_shared_dummy__sra__vs_matched_sc",
+      "expected": "equal",
+      "passed": true
+    },
+    {
+      "id": "final_sb_shared_dummy__sra__both_zero",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "final_sb_disjoint_dummy__sc__vs_matched_sc",
+      "expected": "equal",
+      "passed": true
+    },
+    {
+      "id": "final_sb_disjoint_dummy__sc__both_zero",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "final_sb_disjoint_dummy__tso__vs_matched_sc",
+      "expected": "equal",
+      "passed": true
+    },
+    {
+      "id": "final_sb_disjoint_dummy__tso__both_zero",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "final_sb_disjoint_dummy__ra__vs_matched_sc",
+      "expected": "strict_superset",
+      "passed": true
+    },
+    {
+      "id": "final_sb_disjoint_dummy__ra__both_zero",
+      "expected": true,
+      "passed": true
+    },
+    {
+      "id": "final_sb_disjoint_dummy__sra__vs_matched_sc",
+      "expected": "strict_superset",
+      "passed": true
+    },
+    {
+      "id": "final_sb_disjoint_dummy__sra__both_zero",
+      "expected": true,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "scope": "Fixed finite two-thread fragments. Comparisons use only observed register projections.",
+  "count_note": "Positive and negative are allowed execution witness counts. States are distinct observed register tuples.",
+  "input_sha256": {
+    "docs/HERD_PREDICTIONS.md": "7b348f33885b8d96d8b7c94486c6b381c9838aa0368ae60ea038d2dc999bae8d",
+    "scripts/run_final_herd.py": "71fa0496628558a6a9feb30882ac2dfab06b969a9928eda35282bb691dc97fe1",
+    "models/sc.cat": "fdca7a72f4c015a9763b339ddfda789a44c2f569cb64cb84e44143406eab3dd1",
+    "models/tso.cat": "93b580d02684dc118d44561ae3b9809a7dd47d016bbc19298cb5c536fc33c4e6",
+    "models/ra.cat": "12991e33c81a2914522572724e503f8ced2008adf71bcd0b14182279b7c31686",
+    "models/sra.cat": "b8eb93b739733dda4cc2691855b0ea3adfcb664aff40cd006b414734873b3758",
+    "litmus/final_peterson_plain.litmus": "046dc0a079c33dbf226e192ac3b84c4667a41a3228b612bb6f030a02264b9943",
+    "litmus/final_peterson_shared_dummy.litmus": "0f933d1c6bd67223dfef8d76f8322cfec377091f0d95c8cb590068af46d00680",
+    "litmus/final_peterson_turn_exchange.litmus": "123a74fd5c17d58fa42b2c8f0ebb48db6b371569b724dd51a73e4392f24c7583",
+    "litmus/final_sb_shared_dummy.litmus": "425d92f3ee53d45db7ad0269e55a9bb72d2c54610057c17700dc9dcb055939d1",
+    "litmus/final_sb_disjoint_dummy.litmus": "3f06250c8fb1bb833e58a2e9271a1a8ee9f3773db13393e0648fb4883ac7411e"
+  }
+}

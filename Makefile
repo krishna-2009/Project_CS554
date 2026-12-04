@@ -1,4 +1,4 @@
-.PHONY: reproduce checkin herd cds reference package
+.PHONY: reproduce checkin herd cds reference package final reproduce-final final-package
 
 reproduce:
 	python3 scripts/run_experiments.py --graphs --pdf
@@ -17,3 +17,12 @@ reference:
 
 package:
 	python3 scripts/package_project.py
+
+final:
+	python3 scripts/run_final.py --saved-results
+
+reproduce-final:
+	python3 scripts/run_final.py
+
+final-package: final
+	python3 scripts/package_project.py --final

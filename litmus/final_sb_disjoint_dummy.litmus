@@ -1,0 +1,9 @@
+X86 final_sb_disjoint_dummy
+{ x=0; y=0; f0=0; f1=0; }
+P0 | P1 ;
+ MOV [x],$1          | MOV [y],$1          ;
+ MOV EDX,$0          | MOV EDX,$0          ;
+ XCHG [f0],EDX       | XCHG [f1],EDX       ;
+ MOV EAX,[y]         | MOV EAX,[x]         ;
+exists
+(0:EAX=0 /\ 1:EAX=0)

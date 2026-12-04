@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "checker": "CDSChecker",
+  "revision": "5c4efe5cd8bdfe1e85138396109876a121ca61d1",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+  "checker_build_command": [
+    "make",
+    "-j2",
+    "libmodel.so",
+    "CXX=g++ -std=c++11",
+    "CPPFLAGS=-Wall -g -O0 -Iinclude -I."
+  ],
+  "checker_build_log": "results/final/protocols/checker.build.log",
+  "checker_flags": [
+    "-v1"
+  ],
+  "predictions": "docs/PROTOCOL_PREDICTIONS.md",
+  "predictions_sha256": "fc3f769f12c802039e20bd10399252e698ee9ff3c270fd4581e23d7a73f95c6b",
+  "timeout_seconds": 120,
+  "bounds": {
+    "rcu": "One registered reader, one dereference, one pointer-index replacement, two grace polls",
+    "spsc": "One producer and one consumer, one slot, two items, two polls per awaited phase"
+  },
+  "tests": [
+    {
+      "test": "final_rcu_acquire",
+      "source": "cdschecker_tests/final_rcu.cc",
+      "source_sha256": "8aeaebdf592e525839074055e6e2dc51847fc2f360c024653ce66b661d85b2bb",
+      "order_parameter": "GRACE_ORDER",
+      "memory_order": "acquire",
+      "expected_race_reachable": false,
+      "required_coverage": [
+        "read_new_and_reclaim",
+        "read_old_and_reclaim"
+      ],
+      "compile_command": [
+        "g++",
+        "-std=c++11",
+        "-O0",
+        "-g",
+        "-no-pie",
+        "-Wl,-z,now",
+        "-I.build/final_protocols/checker/include",
+        "-I.build/final_protocols/checker",
+        "-DGRACE_ORDER=memory_order_acquire",
+        "cdschecker_tests/final_rcu.cc",
+        "-L.build/final_protocols/checker",
+        "-lmodel",
+        "-o",
+        ".build/final_protocols/final_rcu_acquire"
+      ],
+      "command": [
+        ".build/final_protocols/final_rcu_acquire",
+        "-v1"
+      ],
+      "build_log": "results/final/protocols/final_rcu_acquire.build.log",
+      "log": "results/final/protocols/final_rcu_acquire.log",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.004052,
+      "complete_bug_free": 6,
+      "redundant": 0,
+      "buggy": 0,
+      "infeasible": 0,
+      "total": 6,
+      "race_report_mentions": 0,
+      "assertion_report_mentions": 0,
+      "coverage": {
+        "read_old_no_reclaim": 1,
+        "read_old_and_reclaim": 2,
+        "read_new_no_reclaim": 1,
+        "read_new_and_reclaim": 2
+      },
+      "coverage_example_trace": {
+        "read_old_no_reclaim": 1,
+        "read_old_and_reclaim": 2,
+        "read_new_no_reclaim": 4,
+        "read_new_and_reclaim": 5
+      },
+      "status": "completed"
+    },
+    {
+      "test": "final_rcu_relaxed_grace",
+      "source": "cdschecker_tests/final_rcu.cc",
+      "source_sha256": "8aeaebdf592e525839074055e6e2dc51847fc2f360c024653ce66b661d85b2bb",
+      "order_parameter": "GRACE_ORDER",
+      "memory_order": "relaxed",
+      "expected_race_reachable": true,
+      "required_coverage": [],
+      "compile_command": [
+        "g++",
+        "-std=c++11",
+        "-O0",
+        "-g",
+        "-no-pie",
+        "-Wl,-z,now",
+        "-I.build/final_protocols/checker/include",
+        "-I.build/final_protocols/checker",
+        "-DGRACE_ORDER=memory_order_relaxed",
+        "cdschecker_tests/final_rcu.cc",
+        "-L.build/final_protocols/checker",
+        "-lmodel",
+        "-o",
+        ".build/final_protocols/final_rcu_relaxed_grace"
+      ],
+      "command": [
+        ".build/final_protocols/final_rcu_relaxed_grace",
+        "-v1"
+      ],
+      "build_log": "results/final/protocols/final_rcu_relaxed_grace.build.log",
+      "log": "results/final/protocols/final_rcu_relaxed_grace.log",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.006983,
+      "complete_bug_free": 4,
+      "redundant": 0,
+      "buggy": 2,
+      "infeasible": 1,
+      "total": 7,
+      "race_report_mentions": 2,
+      "assertion_report_mentions": 0,
+      "coverage": {
+        "read_old_no_reclaim": 1,
+        "read_new_no_reclaim": 1,
+        "read_new_and_reclaim": 2
+      },
+      "coverage_example_trace": {
+        "read_old_no_reclaim": 1,
+        "read_new_no_reclaim": 4,
+        "read_new_and_reclaim": 5
+      },
+      "status": "completed"
+    },
+    {
+      "test": "final_spsc_acquire",
+      "source": "cdschecker_tests/final_spsc_reuse.cc",
+      "source_sha256": "db3dcdcd44b46a78e036fe09bcbe1c73fadbe435c54eb21ffd7e09fe50cf8d9e",
+      "order_parameter": "REUSE_ORDER",
+      "memory_order": "acquire",
+      "expected_race_reachable": false,
+      "required_coverage": [
+        "produced_2_consumed_2"
+      ],
+      "compile_command": [
+        "g++",
+        "-std=c++11",
+        "-O0",
+        "-g",
+        "-no-pie",
+        "-Wl,-z,now",
+        "-I.build/final_protocols/checker/include",
+        "-I.build/final_protocols/checker",
+        "-DREUSE_ORDER=memory_order_acquire",
+        "cdschecker_tests/final_spsc_reuse.cc",
+        "-L.build/final_protocols/checker",
+        "-lmodel",
+        "-o",
+        ".build/final_protocols/final_spsc_acquire"
+      ],
+      "command": [
+        ".build/final_protocols/final_spsc_acquire",
+        "-v1"
+      ],
+      "build_log": "results/final/protocols/final_spsc_acquire.build.log",
+      "log": "results/final/protocols/final_spsc_acquire.log",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.008849,
+      "complete_bug_free": 15,
+      "redundant": 7,
+      "buggy": 0,
+      "infeasible": 0,
+      "total": 22,
+      "race_report_mentions": 0,
+      "assertion_report_mentions": 0,
+      "coverage": {
+        "produced_1_consumed_0": 1,
+        "produced_1_consumed_1": 2,
+        "produced_2_consumed_2": 8,
+        "produced_2_consumed_1": 4
+      },
+      "coverage_example_trace": {
+        "produced_1_consumed_0": 1,
+        "produced_1_consumed_1": 2,
+        "produced_2_consumed_2": 4,
+        "produced_2_consumed_1": 5
+      },
+      "status": "completed"
+    },
+    {
+      "test": "final_spsc_relaxed_reuse",
+      "source": "cdschecker_tests/final_spsc_reuse.cc",
+      "source_sha256": "db3dcdcd44b46a78e036fe09bcbe1c73fadbe435c54eb21ffd7e09fe50cf8d9e",
+      "order_parameter": "REUSE_ORDER",
+      "memory_order": "relaxed",
+      "expected_race_reachable": true,
+      "required_coverage": [],
+      "compile_command": [
+        "g++",
+        "-std=c++11",
+        "-O0",
+        "-g",
+        "-no-pie",
+        "-Wl,-z,now",
+        "-I.build/final_protocols/checker/include",
+        "-I.build/final_protocols/checker",
+        "-DREUSE_ORDER=memory_order_relaxed",
+        "cdschecker_tests/final_spsc_reuse.cc",
+        "-L.build/final_protocols/checker",
+        "-lmodel",
+        "-o",
+        ".build/final_protocols/final_spsc_relaxed_reuse"
+      ],
+      "command": [
+        ".build/final_protocols/final_spsc_relaxed_reuse",
+        "-v1"
+      ],
+      "build_log": "results/final/protocols/final_spsc_relaxed_reuse.build.log",
+      "log": "results/final/protocols/final_spsc_relaxed_reuse.log",
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.013343,
+      "complete_bug_free": 3,
+      "redundant": 1,
+      "buggy": 4,
+      "infeasible": 17,
+      "total": 25,
+      "race_report_mentions": 16,
+      "assertion_report_mentions": 3,
+      "coverage": {
+        "produced_1_consumed_0": 1,
+        "produced_1_consumed_1": 2
+      },
+      "coverage_example_trace": {
+        "produced_1_consumed_0": 1,
+        "produced_1_consumed_1": 2
+      },
+      "status": "completed"
+    }
+  ],
+  "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "passed": true
+}

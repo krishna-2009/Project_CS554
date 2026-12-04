@@ -1,0 +1,13 @@
+Test final_sb_shared_dummy Allowed
+States 3
+0:EAX=0; 1:EAX=1;
+0:EAX=1; 1:EAX=0;
+0:EAX=1; 1:EAX=1;
+No
+Witnesses
+Positive: 0 Negative: 4
+Condition exists (0:EAX=0 /\ 1:EAX=0)
+Observation final_sb_shared_dummy Never 0 4
+Time final_sb_shared_dummy 0.00
+Hash=41979fead4032bd6481e99f6204cb9dd
+

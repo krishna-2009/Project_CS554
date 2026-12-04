@@ -1,0 +1,101 @@
+{
+  "method": "Extracted the submission to a clean directory, verified its SHA-256 manifest, and ran the complete suite.",
+  "command": "make reproduce-final",
+  "exit_code": 0,
+  "comparisons": [
+    {
+      "summary": "results/herd_summary.json",
+      "collection": "runs",
+      "rows": 46,
+      "matched_fields": [
+        "model",
+        "test",
+        "positive",
+        "negative",
+        "states",
+        "observed"
+      ]
+    },
+    {
+      "summary": "results/final/herd/summary.json",
+      "collection": "runs",
+      "rows": 20,
+      "matched_fields": [
+        "model",
+        "test",
+        "states",
+        "bad_states",
+        "positive",
+        "negative"
+      ]
+    },
+    {
+      "summary": "results/final/herd/summary.json",
+      "collection": "predictions",
+      "rows": 32,
+      "matched_fields": [
+        "id",
+        "expected",
+        "passed"
+      ]
+    },
+    {
+      "summary": "results/cds_summary.json",
+      "collection": "tests",
+      "rows": 9,
+      "matched_fields": [
+        "test",
+        "status",
+        "complete_bug_free",
+        "buggy",
+        "infeasible",
+        "redundant",
+        "total"
+      ]
+    },
+    {
+      "summary": "results/final/locks/summary.json",
+      "collection": "tests",
+      "rows": 9,
+      "matched_fields": [
+        "test",
+        "status",
+        "complete_bug_free",
+        "buggy",
+        "infeasible",
+        "redundant",
+        "total",
+        "cover_goal_witnesses",
+        "observed"
+      ]
+    },
+    {
+      "summary": "results/final/protocols/summary.json",
+      "collection": "tests",
+      "rows": 4,
+      "matched_fields": [
+        "test",
+        "status",
+        "complete_bug_free",
+        "buggy",
+        "infeasible",
+        "redundant",
+        "total",
+        "coverage"
+      ]
+    },
+    {
+      "summary": "results/crosscheck.json",
+      "collection": "comparisons",
+      "rows": 8,
+      "matched_fields": [
+        "model",
+        "test",
+        "equal_final_register_sets",
+        "register_projections"
+      ]
+    }
+  ],
+  "generated_report_tables_matched": true,
+  "final_report_pages": 6
+}

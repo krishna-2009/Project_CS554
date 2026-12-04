@@ -1,15 +1,18 @@
-# Remaining work
+# Proposal coverage in the final submission
 
-The check-in includes the formal models, finite tests, experiment results,
-and progress report. The next stages extend the algorithm coverage and
-prepare the final report.
+| Proposal area | Evidence in the final project |
+|---|---|
+| SC, TSO, RA, and SRA | Pinned SC/TSO models, custom RA/SRA encodings, baseline calibration, and full register-set comparison |
+| Peterson | Bounded simultaneous-admission tests, TSO MFENCE, dummy and turn exchanges, same-location ordering controls, and an exact guard-projection argument |
+| Repeated Peterson | Two attempts per worker, payload race and count checks, and a witness for four successful admissions |
+| Dekker | Initial litmus doorway, full withdrawal/reassertion control flow under explicit bounds, and a successful retry witness |
+| TAS and ticket locks | Bounded protected-payload checks in CDSChecker |
+| RCU-style grace period | One announced reader, one update, and matched acquire/relaxed reclamation checks |
+| SPSC reuse | Two messages recycled through one slot and matched acquire/relaxed recycle checks |
+| Reproduction and writeup | Recorded predictions, raw witness graphs and traces, generated tables, final report, and submission archive |
 
-1. Full Dekker turn arbitration, withdrawal, retry, and release behavior.
-2. Repeated Peterson acquisitions at explicit bounds.
-3. CDSChecker tests for the turn-exchange repair.
-4. A simplified RCU grace-period protocol with a reader-safety property.
-5. Hand arguments and execution graphs for selected failures and repairs.
-6. SPSC slot reuse and wrap-around, if included as a stretch goal.
-
-The existing tests cover bounded safety. Repeated acquisition, full queue
-behavior, and liveness require additional models or arguments.
+The implemented scope emphasizes finite safety and precise observables. A
+production RCU algorithm with dynamic readers and repeated epochs, a general
+multi-slot queue, and unbounded proofs of lock safety and liveness are
+separate projects. The final report distinguishes executable checks from the
+analytical result for the one-round Peterson fragment.

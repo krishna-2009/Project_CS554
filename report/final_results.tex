@@ -1,0 +1,67 @@
+% Generated from validated experiment summaries by scripts/run_final.py.
+\newcommand{\BaselineHerdTable}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Variant & SC & TSO & RA & SRA \\
+\midrule
+Peterson: plain & 0 & 6 & 6 & 6 \\
+Peterson: MFENCE & 0 & 0 & -- & -- \\
+Peterson: shared dummy exchange & 0 & 0 & 2 & 2 \\
+Peterson: turn exchange & 0 & 0 & 0 & 0 \\
+Dekker: initial doorway & 0 & 1 & 1 & 1 \\
+2+2W calibration & 0 & 0 & 1 & 0 \\
+\bottomrule
+\end{tabular}%
+}
+\newcommand{\ProjectionTable}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Variant & SC & TSO & RA & SRA \\
+\midrule
+Plain & 7 (=) & 12 (+5) & 12 (+5) & 12 (+5) \\
+Shared dummy exchange & 7 (=) & 7 (=) & 9 (+2) & 9 (+2) \\
+Turn exchange & 7 (=) & 7 (=) & 7 (=) & 7 (=) \\
+\bottomrule
+\end{tabular}%
+}
+\newcommand{\ControlTable}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Variant & SC & TSO & RA & SRA \\
+\midrule
+Shared dummy location & 0 & 0 & 0 & 0 \\
+Separate dummy locations & 0 & 0 & 1 & 1 \\
+\bottomrule
+\end{tabular}%
+}
+\newcommand{\LockTable}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Harness & Complete & Buggy & Infeasible & Redundant & Total \\
+\midrule
+Peterson: relaxed turn exchange & 8 & 4 & 6 & 0 & 18 \\
+Peterson: acq-rel turn exchange & 6 & 0 & 2 & 0 & 8 \\
+Repeated Peterson: plain turn store & 8320 & 1272 & 0 & 0 & 9592 \\
+Repeated Peterson: acq-rel exchange & 16779 & 0 & 1143 & 0 & 17922 \\
+Dekker: release/acquire & 102 & 1 & 0 & 16 & 119 \\
+Dekker: SC & 56 & 0 & 0 & 4 & 60 \\
+Dekker: SC entry fences & 241 & 0 & 0 & 40 & 281 \\
+\bottomrule
+\end{tabular}%
+}
+\newcommand{\LockFindings}{The relaxed turn exchange permits dual admission even though the exchanges share a modification order. The acquire-release version eliminates the assertion failures. In the repeated harness each worker makes two attempts with at most two guard evaluations per attempt. A successful attempt increments the payload and clears its flag on exit. An exhausted attempt withdraws. Plain turn stores produce race reports, while the exchange variant completes without a buggy candidate. Dekker permits up to three opposing-flag checks and three additional turn-wait loads per worker in its single attempt. Release/acquire alone produces a race. The SC case and the release/acquire case with SC fences after each flag raise have zero bugs within these bounds.
+
+Dedicated post-join coverage builds invert an assertion to record an event of interest. The repeated Peterson build finds 2026 feasible traces where both workers finish both acquisitions. The SC Dekker build finds 24 where both workers enter and one enters after withdrawing and retrying. These are coverage witnesses and are counted separately from the safety results above.}
+\newcommand{\ProtocolTable}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Harness & Complete & Buggy & Infeasible & Redundant & Total \\
+\midrule
+RCU: acquire completion & 6 & 0 & 0 & 0 & 6 \\
+RCU: relaxed completion & 4 & 2 & 1 & 0 & 7 \\
+SPSC: acquire recycle & 15 & 0 & 0 & 7 & 22 \\
+SPSC: relaxed recycle & 3 & 4 & 17 & 1 & 25 \\
+\bottomrule
+\end{tabular}%
+}
+\newcommand{\ProtocolFindings}{The acquire RCU case has 2 complete traces that read the old version and reclaim, and 2 that read the new version and reclaim. The relaxed grace-period check has 2 buggy executions with payload race reports. The acquire SPSC case has 8 complete traces that produce and consume both items. The relaxed reuse check has 4 buggy executions with instrumented races. The clean traces confirm that the successful safety checks exercise the reclamation and reuse paths.}

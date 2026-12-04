@@ -1,0 +1,35 @@
+Program output from execution 1:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Bug report: 1 bug detected
+  [BUG] Data race detected @ address 0x404024:
+    Access 1: write in thread  2 @ clock  10
+    Access 2:  read in thread  3 @ clock  13
+
+Execution trace 1: DETECTED BUG(S)
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x706dafb4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404018   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x40401c   0                       ( 0,  3)
+4    1    init atomic     relaxed        0x404020   0                       ( 0,  4)
+5    1    thread create   seq_cst  0x706daef4b6e0   0x706daef4b680          ( 0,  5)
+6    2    thread start    seq_cst  0x706dafb4dc00   0xdeadbeef              ( 0,  5,  6)
+7    2    atomic write    release        0x404018   0x1                     ( 0,  5,  7)
+8    1    thread create   seq_cst  0x706daef4b6e8   0x706daef4b680          ( 0,  8)
+9    3    thread start    seq_cst  0x706dafb4e020   0xdeadbeef              ( 0,  8,  0,  9)
+10   2    atomic read     acquire        0x40401c   0                   3   ( 0,  5, 10)
+11   3    atomic write    release        0x40401c   0x1                     ( 0,  8,  0, 11)
+12   2    atomic write    release        0x404020   0x1                     ( 0,  5, 12)
+13   3    atomic read     acquire        0x404018   0                   2   ( 0,  8,  0, 13)
+HASH 1701118953
+------------------------------------------------------------------------------------
+
+******* Model-checking complete: *******
+Number of complete, bug-free executions: 102
+Number of redundant executions: 16
+Number of buggy executions: 1
+Number of infeasible executions: 0
+Total executions: 119

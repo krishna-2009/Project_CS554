@@ -70,6 +70,11 @@ The witness uses `I ->co B`, `F0 ->co F1`, and reads-from edges `F0 ->rf F1`, `i
 
 Replacing competing plain `turn` stores with acquire-release RMWs gives a distinct algorithm variant. Its zero-witness result applies only to the tested fragment and is separate from the dummy-location and hardware-MFENCE results.
 
-## What remains for the final report
+## Final-stage comparisons
 
-Remaining extensions include full acquisition/release control flow, repeated acquisitions, matching C11 tests, RCU safe reclamation, and optional SPSC reuse cases. Safety and liveness are separate properties. A run with no witnesses means that the queried outcome is forbidden for the supplied finite test and model, not that every implementation of the named algorithm has been proved correct.
+The [turn-exchange argument](PETERSON_ARGUMENT.md) derives the seven SC guard
+projections for the single-pass fragment. `results/final/herd/summary.json`
+contains the full register sets. Separate final CDSChecker suites exercise
+repeated acquisitions, Dekker withdrawal and retry, fixed-reader reclamation,
+and single-slot reuse within explicit bounds. The final report gives the
+predictions, observed outcomes, and coverage witnesses.

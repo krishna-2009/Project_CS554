@@ -1,0 +1,30 @@
+Program output from execution 1:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Bug report: 1 bug detected
+  [BUG] Data race detected @ address 0x404024:
+    Access 1: write in thread  2 @ clock  12
+    Access 2:  read in thread  3 @ clock  15
+
+Execution trace 1: DETECTED BUG(S)
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x72b2e814d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404018   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x40401c   0                       ( 0,  3)
+4    1    init atomic     relaxed        0x404020   0                       ( 0,  4)
+5    1    thread create   seq_cst  0x72b2e754b6e0   0x72b2e754b680          ( 0,  5)
+6    2    thread start    seq_cst  0x72b2e814dc00   0xdeadbeef              ( 0,  5,  6)
+7    2    atomic write    release        0x404018   0x1                     ( 0,  5,  7)
+8    1    thread create   seq_cst  0x72b2e754b6e8   0x72b2e754b680          ( 0,  8)
+9    3    thread start    seq_cst  0x72b2e814e020   0xdeadbeef              ( 0,  8,  0,  9)
+10   2    atomic write    release        0x404020   0x1                     ( 0,  5, 10)
+11   3    atomic write    release        0x40401c   0x1                     ( 0,  8,  0, 11)
+12   2    atomic read     acquire        0x40401c   0                   3   ( 0,  5, 12)
+13   3    atomic write    release        0x404020   0                       ( 0,  8,  0, 13)
+14   2    atomic write    release        0x404018   0                       ( 0,  5, 14)
+15   3    atomic read     acquire        0x404018   0                   2   ( 0,  8,  0, 15)
+HASH 1009687369
+------------------------------------------------------------------------------------

@@ -1,0 +1,47 @@
+Program output from execution 6:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Bug report: 1 bug detected
+  [BUG] Program has hit assertion in file cdschecker_tests/final_peterson_repeat.cc at line 68
+
+
+Execution trace 6: DETECTED BUG(S)
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7179a674d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404018   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x40401c   0                       ( 0,  3)
+4    1    init atomic     relaxed        0x404020   0                       ( 0,  4)
+5    1    thread create   seq_cst  0x7179a5b4b6e0   0x7179a5b4b680          ( 0,  5)
+6    2    thread start    seq_cst  0x7179a674dc00   0xdeadbeef              ( 0,  5,  6)
+7    2    atomic write    release        0x404018   0x1                     ( 0,  5,  7)
+8    1    thread create   seq_cst  0x7179a5b4b6e8   0x7179a5b4b680          ( 0,  8)
+9    3    thread start    seq_cst  0x7179a674e020   0xdeadbeef              ( 0,  8,  0,  9)
+10   2    atomic rmw      acq_rel        0x404020   0                   4   ( 0,  5, 10)
+11   3    atomic write    release        0x40401c   0x1                     ( 0,  8,  0, 11)
+12   2    atomic read     acquire        0x40401c   0                   3   ( 0,  5, 12)
+13   3    atomic rmw      acq_rel        0x404020   0x1                 10  ( 0,  8, 10, 13)
+14   2    atomic write    release        0x404018   0                       ( 0,  5, 14)
+15   3    atomic read     acquire        0x404018   0                   14  ( 0,  8, 14, 15)
+16   2    atomic write    release        0x404018   0x1                     ( 0,  5, 16)
+17   3    atomic write    release        0x40401c   0                       ( 0,  8, 14, 17)
+18   2    atomic rmw      acq_rel        0x404020   0                   13  ( 0,  8, 18, 13)
+19   3    atomic write    release        0x40401c   0x1                     ( 0,  8, 14, 19)
+20   2    atomic read     acquire        0x40401c   0x1                 19  ( 0,  8, 20, 19)
+21   3    atomic rmw      acq_rel        0x404020   0x1                 18  ( 0,  8, 18, 21)
+22   2    atomic read     acquire        0x404020   0x1                 18  ( 0,  8, 22, 19)
+23   3    atomic read     acquire        0x404018   0x1                 16  ( 0,  8, 18, 23)
+24   2    atomic read     acquire        0x40401c   0x1                 19  ( 0,  8, 24, 19)
+25   3    atomic read     acquire        0x404020   0                   21  ( 0,  8, 18, 25)
+26   2    atomic read     acquire        0x404020   0                   21  ( 0,  8, 26, 21)
+27   2    atomic write    release        0x404018   0                       ( 0,  8, 27, 21)
+28   3    atomic read     acquire        0x404018   0                   27  ( 0,  8, 27, 28)
+29   2    thread finish   seq_cst  0x7179a674dc00   0xdeadbeef              ( 0,  8, 29, 21)
+30   3    atomic write    release        0x40401c   0                       ( 0,  8, 27, 30)
+31   1    thread join     seq_cst  0x7179a674dc00   0x2                     ( 0, 31, 29, 21)
+32   3    thread finish   seq_cst  0x7179a674e020   0xdeadbeef              ( 0,  8, 27, 32)
+33   1    thread join     seq_cst  0x7179a674e020   0x3                     ( 0, 33, 29, 32)
+HASH 1373875786
+------------------------------------------------------------------------------------

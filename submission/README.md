@@ -1,14 +1,12 @@
-# Submission package
+# CS 554 submission files
 
-The check-in consists of `../report/checkin.pdf` and
-`CS554_CheckIn_Project.zip`. The archive contains the report source, models,
-test programs, experiment scripts, results, and tool licenses.
+- `../report/final.pdf` contains the final project report.
+- `CS554_Final_Project.zip` contains the source, models, harnesses, logs,
+  report, and reproduction instructions.
 
-From the repository root:
+`make reproduce-final` reproduces the experiments and builds the report.
+`make final-package` rebuilds the archive from the saved results. The ZIP
+contains `MANIFEST.sha256` for checking the extracted files. Archives and
+local build artifacts are ignored by Git.
 
-```bash
-make package
-```
-
-The archive is written to this directory. ZIP files and local build artifacts
-are excluded from Git and from subsequent packages.
+The check-in is available separately in `../report/checkin.pdf`.

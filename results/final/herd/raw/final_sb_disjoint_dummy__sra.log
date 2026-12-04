@@ -1,0 +1,14 @@
+Test final_sb_disjoint_dummy Allowed
+States 4
+0:EAX=0; 1:EAX=0;
+0:EAX=0; 1:EAX=1;
+0:EAX=1; 1:EAX=0;
+0:EAX=1; 1:EAX=1;
+Ok
+Witnesses
+Positive: 1 Negative: 3
+Condition exists (0:EAX=0 /\ 1:EAX=0)
+Observation final_sb_disjoint_dummy Sometimes 1 3
+Time final_sb_disjoint_dummy 0.00
+Hash=483f5c7a633482952c0ab7150f070f96
+

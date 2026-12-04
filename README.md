@@ -1,121 +1,100 @@
-# CS 554: Lock Algorithms Across Memory Models
+# CS 554 — Lock Algorithms Across Memory Models
 
 Krishna Riteshkumar Patel · UIN 670178497 · Fall 2026
 
-This project compares bounded lock-entry and synchronization protocols under
-SC, x86-TSO, RA, SRA, and the C11/C++11 model implemented by CDSChecker. The
-experiments examine weak-memory violations, fence placement, atomic exchanges,
-and protected-data visibility.
-
-## Check-in report
-
-- `report/checkin.pdf`: two-page progress report.
-- `report/checkin.tex`: editable LaTeX source.
-- `submission/CS554_CheckIn_Project.zip`: report, code, models, and results.
-- `docs/submitted_proposal.pdf`: original project proposal.
-
-## AI usage
-
-I used AI to organize the project files,
-draft README.md and edit documentation, report and debug the tool setup and scripts.
-
-## Build and reproduce
-
-Requirements: Linux, Python 3, GNU Make, g++, and LaTeX with the packages used
-in `report/checkin.tex`. PDF checks also require `pdfinfo` from Poppler.
-
-```bash
-make reproduce
-```
-
-This runs 46 herd7 model/test pairs, nine CDSChecker harnesses, and eight
-SC/TSO comparisons with an independent finite operational checker. It also
-generates result tables and builds the report. The runner rejects incomplete
-output, crashes, timeouts, stale input hashes, and unexpected outcomes.
-
-Individual commands:
-
-```bash
-python3 scripts/run_herd.py --graphs
-python3 scripts/run_cds.py
-python3 scripts/reference_checker.py
-make checkin
-make package
-```
-
-`make checkin` validates saved results and rebuilds the PDF. `make package`
-creates `submission/CS554_CheckIn_Project.zip` and updates `MANIFEST.sha256`.
-Local binaries, LaTeX auxiliary files, and submission archives are excluded
-from Git.
-
-The bundled herd7 7.58 executable targets Linux x86-64 with glibc 2.42 or
-later. Other systems can rebuild it using `scripts/build_herd.sh` or supply a
-compatible executable through `HERD7`. CDSChecker is built from the included
-source. Tool versions and compatibility details are in `docs/HERD.md` and
-`docs/CDSCHECKER.md`.
-
-## Models and experiments
-
-SC and TSO use the unmodified upstream herdtools7 models. The custom RA/SRA
-models follow the all-acquire/all-release fragment of Lahav et al. RA/SRA
-runs use x86-shaped parser syntax as an abstract event language: reads are
-acquire, writes are release, and exchanges are acquire-release. Native
-MFENCE tests are evaluated under SC/TSO only. CDSChecker provides a separate
-historical C11/C++11 interpretation.
-
-The litmus suite covers store buffering, message passing, 2+2W, Peterson
-entry variants, and Dekker's initial flag doorway. The language harnesses
-check Peterson admission and payload races, a TAS try-lock, a bounded ticket
-lock, and one-item SPSC publication.
+This project examines how weak memory ordering affects lock entry and payload
+visibility. It compares SC, x86-TSO, RA, and SRA with herd7 and explores bounded
+C11/C++11 programs with CDSChecker. The [final report](report/final.pdf)
+includes predictions, results, an argument for the Peterson turn exchange,
+and the limitations of each harness.
 
 ## Results
 
-| Peterson entry variant | SC positive | TSO positive | RA positive | SRA positive |
+| Peterson entry variant | SC projections | TSO projections | RA projections | SRA projections |
 |---|---:|---:|---:|---:|
-| Plain stores | 0 | 6 | 6 | 6 |
-| MFENCE after turn store | 0 | 0 | — | — |
-| Shared dummy exchange after turn store | 0 | 0 | 2 | 2 |
-| Turn store replaced by exchange | 0 | 0 | 0 | 0 |
+| Plain stores | 7 | 12 | 12 | 12 |
+| Shared dummy exchange | 7 | 7 | 9 | 9 |
+| Exchange on `turn` | 7 | 7 | 7 | 7 |
 
-Positive counts are herd execution witnesses satisfying the bad-outcome
-condition. They are not probabilities or scheduler-path counts. The Peterson
-condition checks both full admission predicates. The shared dummy exchange
-blocks the both-zero flag outcome but leaves two other admission violations
-under RA/SRA. The turn-exchange variant has no violating witnesses in this
-fragment.
+Every cell includes all seven plain SC guard projections. The turn exchange
+recovers that exact set under all four models. Under RA/SRA, the two additional
+dummy-exchange projections both violate admission even though the both-zero
+flag case is excluded. Store buffering with exchanges on separate locations
+still permits both reads to return zero under RA/SRA. These are observations
+about finite register projections. Herd's execution-witness counts appear in
+the report and the raw runs.
 
-CDSChecker reports five admission assertion violations out of 12 candidates
-for each weak Peterson variant, and none out of eight for the all-seq_cst
-variant. The TAS, ticket, and one-item publication harnesses report no bugs
-within their bounds. Full counters, including infeasible and redundant
-candidates, are in `results/cds_summary.json`. The independent SC/TSO checker
-matches all observed register sets in eight comparisons.
+The C11/C++11 control varies the order of the same `turn` exchange. Relaxed
+ordering yields four dual-admission assertion failures in 18 candidates.
+Acquire-release ordering yields zero in eight. This difference isolates the
+reads-from synchronization that carries the earlier flag publication.
 
-## Scope and remaining work
+| Bounded CDSChecker case | Total | Buggy |
+|---|---:|---:|
+| Repeated Peterson, plain turn store | 9,592 | 1,272 |
+| Repeated Peterson, acquire-release turn exchange | 17,922 | 0 |
+| Dekker, release/acquire | 119 | 1 |
+| Dekker, SC | 60 | 0 |
+| Dekker, release/acquire plus SC entry fences | 281 | 0 |
+| Fixed-reader grace period, acquire completion | 6 | 0 |
+| Fixed-reader grace period, relaxed completion | 7 | 2 |
+| SPSC slot reuse, acquire recycle | 22 | 0 |
+| SPSC slot reuse, relaxed recycle | 25 | 4 |
 
-Litmus tests are two-thread, one-pass fragments without unlocks. Peterson
-reads both guard variables unconditionally. The Dekker test omits turn
-arbitration and backoff. Language harness bounds are documented in
-`docs/CDSCHECKER.md`.
+The repeated case allows two attempts and two guard evaluations per attempt
+per worker. Dekker includes withdrawal and retry with bounded polls. Separate
+coverage runs find four successful Peterson acquisitions and a successful
+Dekker withdrawal and retry. The RCU-inspired test covers one announced reader
+and one update. The SPSC reuse test sends two items through one slot. These
+bounds concern safety. Arbitrary repetitions, capacities, registrations,
+fairness, and liveness are outside the tested scope.
 
-These experiments establish bounded safety results, not fairness, termination,
-starvation freedom, or unbounded correctness. Remaining work includes full
-Dekker, repeated acquisitions, the language-level turn-exchange repair,
-simplified RCU, and the final report. SPSC slot reuse is a stretch goal.
+## Build and reproduce
+
+Requirements are Linux, Python 3, GNU Make, GCC/G++, Poppler `pdfinfo`, and a
+LaTeX installation with TikZ, `booktabs`, `tabularx`, and `microtype`. The
+bundled herd7 7.58 executable targets Linux x86-64 with glibc 2.42 or later.
+The `HERD7` environment variable can select a compatible installation. See
+[`docs/HERD.md`](docs/HERD.md) for the source build and
+[`docs/CDSCHECKER.md`](docs/CDSCHECKER.md) for the checker compatibility patch.
+
+```bash
+make reproduce-final  # rerun the baseline and final suites and build the report
+make final            # build the report from validated saved results
+make final-package    # create submission/CS554_Final_Project.zip
+```
+
+The complete pipeline runs 46 baseline and 20 final herd7 cases, nine baseline
+and thirteen final CDSChecker cases (including two coverage runs), eight
+independent operational SC/TSO comparisons, and 32 final herd prediction
+checks. The generated tables use saved JSON counters. A clean reproduction
+compares the substantive results across runs without using timing or memory
+addresses as evidence. The original check-in can still be built with
+`make checkin`.
 
 ## Repository layout
 
 | Directory | Contents |
 |---|---|
-| `models/` | SC/TSO source copies, custom RA/SRA encodings, provenance |
-| `litmus/` | Finite entry and calibration tests |
-| `cdschecker_tests/` | C11/C++11 harnesses and shared Peterson code |
-| `scripts/` | Experiment runners, tool build, patch, and packaging |
-| `results/` | JSON summaries, raw logs, tables, and counterexample DOT graphs |
-| `report/` | Check-in PDF, LaTeX source, and final-report outline |
-| `docs/` | Formal definitions, design notes, references, and tool instructions |
-| `submission/` | Submission archive and packaging notes |
-| `vendor/` | Pinned tools with upstream licenses and revision metadata |
+| `models/` | Upstream SC/TSO files, custom RA/SRA encodings, and provenance |
+| `litmus/` | Baseline litmus cases and final outcome comparisons |
+| `cdschecker_tests/` | Bounded lock, grace-period, and SPSC harnesses |
+| `scripts/` | Runners, operational reference checker, compilation, and packaging |
+| `results/` | Baseline logs and summaries |
+| `results/final/` | Final JSON, raw traces, coverage witnesses, and DOT graphs |
+| `report/` | Final and check-in PDFs, LaTeX source, and generated tables |
+| `docs/` | Proposal, predictions, analysis, tool setup, and references |
+| `vendor/` | Pinned tools, models, and upstream licenses |
+| `submission/` | Local final archive and upload notes |
 
-Technical details are in `docs/formal_scope.md` and `docs/technical_audit.md`.
-Vendored code retains its original licenses.
+- [Peterson turn-exchange argument](docs/PETERSON_ARGUMENT.md)
+- [Herd predictions](docs/HERD_PREDICTIONS.md)
+- [Lock predictions](docs/LOCK_PREDICTIONS.md)
+- [Protocol predictions](docs/PROTOCOL_PREDICTIONS.md)
+- [Original proposal](docs/submitted_proposal.pdf)
+
+## AI usage
+
+Gemini helped outline the initial plan. OpenAI Codex assisted with project
+organization, documentation and report drafting, custom model and harness
+implementation, debugging, and running and checking the experiments.

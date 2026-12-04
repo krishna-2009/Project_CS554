@@ -1,0 +1,64 @@
+digraph G {
+
+
+/* legend */
+label="Test final_sb_disjoint_dummy, Generic(RA (Lahav et al. POPL 2016, all reads acquire and all writes release))";
+
+
+/* init events */
+eiid8 [label="i: W[y]=0\lInit", shape="box", color="blue"];
+eiid9 [label="j: W[x]=0\lInit", shape="box", color="blue"];
+eiid10 [label="k: W[f1]=0\lInit", shape="box", color="blue"];
+eiid11 [label="l: W[f0]=0\lInit", shape="box", color="blue"];
+
+/* the unlocked events */
+subgraph cluster_proc0 { rank=sink; label = "Thread 0"; color=magenta; shape=box;
+eiid0 [label="a: W[x]=1\lproc:P0 poi:0\lMOV [x],1", shape="box", color="blue"];
+eiid1 [label="b: R[f0]*=0 (data)\lproc:P0 poi:2\lXCHG [f0],EDX", shape="box", color="blue"];
+eiid2 [label="c: W[f0]*=0\lproc:P0 poi:2\lXCHG [f0],EDX", shape="box", color="blue"];
+eiid3 [label="d: R[y]=0\lproc:P0 poi:3\lMOV EAX,[y]", shape="box", color="blue"];
+}
+subgraph cluster_proc1 { rank=sink; label = "Thread 1"; color=magenta; shape=box;
+eiid4 [label="e: W[y]=1\lproc:P1 poi:0\lMOV [y],1", shape="box", color="blue"];
+eiid5 [label="f: R[f1]*=0 (data)\lproc:P1 poi:2\lXCHG [f1],EDX", shape="box", color="blue"];
+eiid6 [label="g: W[f1]*=0\lproc:P1 poi:2\lXCHG [f1],EDX", shape="box", color="blue"];
+eiid7 [label="h: R[x]=0\lproc:P1 poi:3\lMOV EAX,[x]", shape="box", color="blue"];
+}
+
+/* the intra_causality_data edges */
+
+
+/* the intra_causality_control edges */
+eiid1 -> eiid2 [label="iico_ctrl", color="grey", fontcolor="grey"];
+eiid5 -> eiid6 [label="iico_ctrl", color="grey", fontcolor="grey"];
+
+/* the poi edges */
+/* the rfmap edges */
+eiid11 -> eiid1 [label="rf", color="red", fontcolor="red"];
+eiid8 -> eiid3 [label="rf", color="red", fontcolor="red"];
+eiid10 -> eiid5 [label="rf", color="red", fontcolor="red"];
+eiid9 -> eiid7 [label="rf", color="red", fontcolor="red"];
+
+
+/* The viewed-before edges */
+eiid1 -> eiid2 [label="rmw", color="brown", fontcolor="brown"];
+eiid5 -> eiid6 [label="rmw", color="brown", fontcolor="brown"];
+eiid0 -> eiid1 [label="hb", color="brown", fontcolor="brown"];
+eiid1 -> eiid2 [label="hb", color="brown", fontcolor="brown"];
+eiid2 -> eiid3 [label="hb", color="brown", fontcolor="brown"];
+eiid4 -> eiid5 [label="hb", color="brown", fontcolor="brown"];
+eiid5 -> eiid6 [label="hb", color="brown", fontcolor="brown"];
+eiid6 -> eiid7 [label="hb", color="brown", fontcolor="brown"];
+eiid8 -> eiid3 [label="hb", color="brown", fontcolor="brown"];
+eiid9 -> eiid7 [label="hb", color="brown", fontcolor="brown"];
+eiid10 -> eiid5 [label="hb", color="brown", fontcolor="brown"];
+eiid11 -> eiid1 [label="hb", color="brown", fontcolor="brown"];
+eiid1 -> eiid2 [label="fr", color="#ffa040", fontcolor="#ffa040"];
+eiid3 -> eiid4 [label="fr", color="#ffa040", fontcolor="#ffa040"];
+eiid5 -> eiid6 [label="fr", color="#ffa040", fontcolor="#ffa040"];
+eiid7 -> eiid0 [label="fr", color="#ffa040", fontcolor="#ffa040"];
+eiid8 -> eiid4 [label="co", color="blue", fontcolor="blue"];
+eiid9 -> eiid0 [label="co", color="blue", fontcolor="blue"];
+eiid10 -> eiid6 [label="co", color="blue", fontcolor="blue"];
+eiid11 -> eiid2 [label="co", color="blue", fontcolor="blue"];
+}

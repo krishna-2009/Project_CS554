@@ -1,0 +1,781 @@
+Program output from execution 1:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 1:
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   2    atomic read     relaxed        0x404014   0x1                 6   ( 0,  4, 11)
+12   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 12)
+13   2    thread finish   seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4, 13)
+14   3    thread finish   seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0, 14)
+15   1    thread join     seq_cst  0x7da56af4dc00   0x2                     ( 0, 15, 13)
+16   1    thread join     seq_cst  0x7da56af4e020   0x3                     ( 0, 16, 13, 14)
+17   1    atomic write    relaxed        0x404018   0x535044                ( 0, 17, 13, 14)
+18   1    thread finish   seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0, 18, 13, 14)
+HASH 426055271
+------------------------------------------------------------------------------------
+
+Program output from execution 2:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 2:
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   2    atomic read     relaxed        0x404014   0x1                 6   ( 0,  4, 11)
+12   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 12)
+13   2    thread finish   seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4, 13)
+14   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 14)
+15   1    thread join     seq_cst  0x7da56af4dc00   0x2                     ( 0, 15, 13)
+16   3    atomic read     acquire        0x404014   0x2                 14  ( 0,  7,  6, 16)
+17   3    atomic read     acquire        0x404014   0x2                 14  ( 0,  7,  6, 17)
+18   3    thread finish   seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  6, 18)
+19   1    thread join     seq_cst  0x7da56af4e020   0x3                     ( 0, 19, 13, 18)
+20   1    atomic write    relaxed        0x404018   0x535045                ( 0, 20, 13, 18)
+21   1    thread finish   seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0, 21, 13, 18)
+HASH 1799168762
+------------------------------------------------------------------------------------
+
+Program output from execution 3:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 3: INFEASIBLE: [failed promise][unresolved promise]
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   2    atomic read     relaxed        0x404014   0x2                 P0  ( 0,  4, 11)
+12   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 12)
+13   2    atomic write    release        0x404014   0x3                     ( 0,  4, 13)
+14   3    thread finish   seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0, 14)
+HASH 3704377362
+------------------------------------------------------------------------------------
+
+Pending promises:
+ [P0] Promised value 0x2, first read from thread 2, available threads to resolve: (none)
+
+Program output from execution 4:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 4: INFEASIBLE: [failed promise][unresolved promise]
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   2    atomic read     relaxed        0x404014   0x2                 P0  ( 0,  4, 11)
+12   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 12)
+13   2    atomic write    release        0x404014   0x3                     ( 0,  4, 13)
+14   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 14)
+15   2    thread finish   seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4, 15)
+16   3    atomic read     acquire        0x404014   0x3                 13  ( 0,  7, 13, 16)
+HASH 4023910982
+------------------------------------------------------------------------------------
+
+Pending promises:
+ [P0] Promised value 0x2, first read from thread 2, available threads to resolve: [3]
+
+Program output from execution 5:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 5: INFEASIBLE: [failed promise][unresolved promise]
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   2    atomic read     relaxed        0x404014   0x2                 P0  ( 0,  4, 11)
+12   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 12)
+13   2    atomic write    release        0x404014   0x3                     ( 0,  4, 13)
+14   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 14)
+15   2    thread finish   seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4, 15)
+16   3    atomic read     acquire        0x404014   0x2                 14  ( 0,  7,  6, 16)
+17   1    thread join     seq_cst  0x7da56af4dc00   0x2                     ( 0, 17, 15)
+18   3    atomic read     acquire        0x404014   0x3                 13  ( 0,  7, 13, 18)
+HASH 433619361
+------------------------------------------------------------------------------------
+
+Pending promises:
+ [P0] Promised value 0x2, first read from thread 2, available threads to resolve: [3]
+
+Program output from execution 6:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 6: INFEASIBLE: [failed promise][unresolved promise]
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   2    atomic read     relaxed        0x404014   0x2                 P0  ( 0,  4, 11)
+12   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 12)
+13   2    atomic write    release        0x404014   0x3                     ( 0,  4, 13)
+14   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 14)
+15   2    thread finish   seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4, 15)
+16   3    atomic read     acquire        0x404014   0x2                 14  ( 0,  7,  6, 16)
+17   1    thread join     seq_cst  0x7da56af4dc00   0x2                     ( 0, 17, 15)
+18   3    atomic read     acquire        0x404014   0x2                 14  ( 0,  7,  6, 18)
+19   3    thread finish   seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  6, 19)
+HASH 3608972862
+------------------------------------------------------------------------------------
+
+Pending promises:
+ [P0] Promised value 0x2, first read from thread 2, available threads to resolve: (none)
+
+Program output from execution 7:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Bug report: 5 bugs detected
+  [BUG] Program has hit assertion in file cdschecker_tests/final_spsc_reuse.cc at line 36
+
+  [BUG] Data race detected @ address 0x40401c:
+    Access 1: write in thread  2 @ clock  11
+    Access 2:  read in thread  3 @ clock  12
+  [BUG] Data race detected @ address 0x40401d:
+    Access 1: write in thread  2 @ clock  11
+    Access 2:  read in thread  3 @ clock  12
+  [BUG] Data race detected @ address 0x40401e:
+    Access 1: write in thread  2 @ clock  11
+    Access 2:  read in thread  3 @ clock  12
+  [BUG] Data race detected @ address 0x40401f:
+    Access 1: write in thread  2 @ clock  11
+    Access 2:  read in thread  3 @ clock  12
+
+Execution trace 7: DETECTED BUG(S)
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   2    atomic read     relaxed        0x404014   0x2                 14  ( 0,  4, 11)
+12   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 12)
+13   2    atomic write    release        0x404014   0x3                     ( 0,  4, 13)
+14   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 14)
+HASH 3704376980
+------------------------------------------------------------------------------------
+
+Program output from execution 8:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 8: INFEASIBLE: [failed promise][unresolved promise]
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   2    atomic read     relaxed        0x404014   0x2                 P0  ( 0,  4, 11)
+12   2    atomic write    release        0x404014   0x3                     ( 0,  4, 12)
+13   3    atomic read     acquire        0x404014   0x3                 12  ( 0,  7, 12, 13)
+HASH 1370229226
+------------------------------------------------------------------------------------
+
+Pending promises:
+ [P0] Promised value 0x2, first read from thread 2, available threads to resolve: [3]
+
+Program output from execution 9:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 9:
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 10)
+11   2    atomic read     relaxed        0x404014   0x1                 6   ( 0,  4, 11)
+12   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 12)
+13   2    thread finish   seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4, 13)
+14   3    atomic read     acquire        0x404014   0x2                 12  ( 0,  7,  6, 14)
+15   1    thread join     seq_cst  0x7da56af4dc00   0x2                     ( 0, 15, 13)
+16   3    atomic read     acquire        0x404014   0x2                 12  ( 0,  7,  6, 16)
+17   3    thread finish   seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  6, 17)
+18   1    thread join     seq_cst  0x7da56af4e020   0x3                     ( 0, 18, 13, 17)
+19   1    atomic write    relaxed        0x404018   0x535045                ( 0, 19, 13, 17)
+20   1    thread finish   seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0, 20, 13, 17)
+HASH 280621631
+------------------------------------------------------------------------------------
+
+Program output from execution 10:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 10: INFEASIBLE: [failed promise][unresolved promise]
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 10)
+11   2    atomic read     relaxed        0x404014   0x2                 P0  ( 0,  4, 11)
+12   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 12)
+13   2    atomic write    release        0x404014   0x3                     ( 0,  4, 13)
+14   3    atomic read     acquire        0x404014   0x3                 13  ( 0,  7, 13, 14)
+HASH 3704358246
+------------------------------------------------------------------------------------
+
+Pending promises:
+ [P0] Promised value 0x2, first read from thread 2, available threads to resolve: [3]
+
+Program output from execution 11:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 11: INFEASIBLE: [failed promise][unresolved promise]
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 10)
+11   2    atomic read     relaxed        0x404014   0x2                 P0  ( 0,  4, 11)
+12   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 12)
+13   2    atomic write    release        0x404014   0x3                     ( 0,  4, 13)
+14   3    atomic read     acquire        0x404014   0x2                 12  ( 0,  7,  6, 14)
+15   2    thread finish   seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4, 15)
+16   3    atomic read     acquire        0x404014   0x3                 13  ( 0,  7, 13, 16)
+HASH 4023211338
+------------------------------------------------------------------------------------
+
+Pending promises:
+ [P0] Promised value 0x2, first read from thread 2, available threads to resolve: [3]
+
+Program output from execution 12:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 12: INFEASIBLE: [failed promise][unresolved promise]
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 10)
+11   2    atomic read     relaxed        0x404014   0x2                 P0  ( 0,  4, 11)
+12   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 12)
+13   2    atomic write    release        0x404014   0x3                     ( 0,  4, 13)
+14   3    atomic read     acquire        0x404014   0x2                 12  ( 0,  7,  6, 14)
+15   2    thread finish   seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4, 15)
+16   3    atomic read     acquire        0x404014   0x2                 12  ( 0,  7,  6, 16)
+17   1    thread join     seq_cst  0x7da56af4dc00   0x2                     ( 0, 17, 15)
+18   3    thread finish   seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  6, 18)
+HASH 479728907
+------------------------------------------------------------------------------------
+
+Pending promises:
+ [P0] Promised value 0x2, first read from thread 2, available threads to resolve: (none)
+
+Program output from execution 13:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Bug report: 4 bugs detected
+  [BUG] Data race detected @ address 0x40401c:
+    Access 1:  read in thread  3 @ clock  10
+    Access 2: write in thread  2 @ clock  11
+  [BUG] Data race detected @ address 0x40401d:
+    Access 1:  read in thread  3 @ clock  10
+    Access 2: write in thread  2 @ clock  11
+  [BUG] Data race detected @ address 0x40401e:
+    Access 1:  read in thread  3 @ clock  10
+    Access 2: write in thread  2 @ clock  11
+  [BUG] Data race detected @ address 0x40401f:
+    Access 1:  read in thread  3 @ clock  10
+    Access 2: write in thread  2 @ clock  11
+
+Execution trace 13: DETECTED BUG(S)
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 10)
+11   2    atomic read     relaxed        0x404014   0x2                 12  ( 0,  4, 11)
+12   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 12)
+HASH 1115347763
+------------------------------------------------------------------------------------
+
+Program output from execution 14:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 14: SLEEP-SET REDUNDANT
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x1                 6   ( 0,  4,  9)
+10   2    atomic read     relaxed        0x404014   0x1                 6   ( 0,  4, 10)
+11   2    thread finish   seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4, 11)
+12   1    thread join     seq_cst  0x7da56af4dc00   0x2                     ( 0, 12, 11)
+HASH 1115342987
+------------------------------------------------------------------------------------
+
+Program output from execution 15:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 15: INFEASIBLE: [failed promise][unresolved promise]
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x2                 P0  ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   2    atomic write    release        0x404014   0x3                     ( 0,  4, 11)
+12   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 12)
+13   2    thread finish   seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4, 13)
+14   3    thread finish   seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0, 14)
+HASH 3704536159
+------------------------------------------------------------------------------------
+
+Pending promises:
+ [P0] Promised value 0x2, first read from thread 2, available threads to resolve: (none)
+
+Program output from execution 16:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 16: INFEASIBLE: [failed promise][unresolved promise]
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x2                 P0  ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   2    atomic write    release        0x404014   0x3                     ( 0,  4, 11)
+12   3    atomic read     acquire        0x404014   0x3                 11  ( 0,  7, 11, 12)
+HASH 1115345309
+------------------------------------------------------------------------------------
+
+Pending promises:
+ [P0] Promised value 0x2, first read from thread 2, available threads to resolve: [3]
+
+Program output from execution 17:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 17: INFEASIBLE: [failed promise][unresolved promise]
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x2                 P0  ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   2    atomic write    release        0x404014   0x3                     ( 0,  4, 11)
+12   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 12)
+13   2    thread finish   seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4, 13)
+14   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 14)
+15   1    thread join     seq_cst  0x7da56af4dc00   0x2                     ( 0, 15, 13)
+16   3    atomic read     acquire        0x404014   0x3                 11  ( 0,  7, 11, 16)
+HASH 4016176004
+------------------------------------------------------------------------------------
+
+Pending promises:
+ [P0] Promised value 0x2, first read from thread 2, available threads to resolve: [3]
+
+Program output from execution 18:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 18: INFEASIBLE: [failed promise][unresolved promise]
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x2                 P0  ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   2    atomic write    release        0x404014   0x3                     ( 0,  4, 11)
+12   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 12)
+13   2    thread finish   seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4, 13)
+14   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 14)
+15   1    thread join     seq_cst  0x7da56af4dc00   0x2                     ( 0, 15, 13)
+16   3    atomic read     acquire        0x404014   0x2                 14  ( 0,  7,  6, 16)
+17   3    atomic read     acquire        0x404014   0x3                 11  ( 0,  7, 11, 17)
+HASH 2490246503
+------------------------------------------------------------------------------------
+
+Pending promises:
+ [P0] Promised value 0x2, first read from thread 2, available threads to resolve: [3]
+
+Program output from execution 19:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 19: INFEASIBLE: [failed promise][unresolved promise]
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x2                 P0  ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   2    atomic write    release        0x404014   0x3                     ( 0,  4, 11)
+12   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 12)
+13   2    thread finish   seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4, 13)
+14   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 14)
+15   1    thread join     seq_cst  0x7da56af4dc00   0x2                     ( 0, 15, 13)
+16   3    atomic read     acquire        0x404014   0x2                 14  ( 0,  7,  6, 16)
+17   3    atomic read     acquire        0x404014   0x2                 14  ( 0,  7,  6, 17)
+18   3    thread finish   seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  6, 18)
+HASH 924781790
+------------------------------------------------------------------------------------
+
+Pending promises:
+ [P0] Promised value 0x2, first read from thread 2, available threads to resolve: (none)
+
+Program output from execution 20:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Bug report: 5 bugs detected
+  [BUG] Program has hit assertion in file cdschecker_tests/final_spsc_reuse.cc at line 36
+
+  [BUG] Data race detected @ address 0x40401c:
+    Access 1: write in thread  2 @ clock   9
+    Access 2:  read in thread  3 @ clock  12
+  [BUG] Data race detected @ address 0x40401d:
+    Access 1: write in thread  2 @ clock   9
+    Access 2:  read in thread  3 @ clock  12
+  [BUG] Data race detected @ address 0x40401e:
+    Access 1: write in thread  2 @ clock   9
+    Access 2:  read in thread  3 @ clock  12
+  [BUG] Data race detected @ address 0x40401f:
+    Access 1: write in thread  2 @ clock   9
+    Access 2:  read in thread  3 @ clock  12
+
+Execution trace 20: DETECTED BUG(S)
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x2                 14  ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   2    atomic write    release        0x404014   0x3                     ( 0,  4, 11)
+12   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 12)
+13   2    thread finish   seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4, 13)
+14   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 14)
+HASH 3704184153
+------------------------------------------------------------------------------------
+
+Program output from execution 21:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 21: INFEASIBLE: [failed promise][unresolved promise]
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x2                 P0  ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 10)
+11   2    atomic write    release        0x404014   0x3                     ( 0,  4, 11)
+12   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 12)
+13   2    thread finish   seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4, 13)
+14   3    atomic read     acquire        0x404014   0x3                 11  ( 0,  7, 11, 14)
+HASH 3704547629
+------------------------------------------------------------------------------------
+
+Pending promises:
+ [P0] Promised value 0x2, first read from thread 2, available threads to resolve: [3]
+
+Program output from execution 22:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 22: INFEASIBLE: [failed promise][unresolved promise]
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x2                 P0  ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 10)
+11   2    atomic write    release        0x404014   0x3                     ( 0,  4, 11)
+12   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 12)
+13   2    thread finish   seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4, 13)
+14   3    atomic read     acquire        0x404014   0x2                 12  ( 0,  7,  6, 14)
+15   1    thread join     seq_cst  0x7da56af4dc00   0x2                     ( 0, 15, 13)
+16   3    atomic read     acquire        0x404014   0x3                 11  ( 0,  7, 11, 16)
+HASH 4017400968
+------------------------------------------------------------------------------------
+
+Pending promises:
+ [P0] Promised value 0x2, first read from thread 2, available threads to resolve: [3]
+
+Program output from execution 23:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 23: INFEASIBLE: [failed promise][unresolved promise]
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x2                 P0  ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 10)
+11   2    atomic write    release        0x404014   0x3                     ( 0,  4, 11)
+12   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 12)
+13   2    thread finish   seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4, 13)
+14   3    atomic read     acquire        0x404014   0x2                 12  ( 0,  7,  6, 14)
+15   1    thread join     seq_cst  0x7da56af4dc00   0x2                     ( 0, 15, 13)
+16   3    atomic read     acquire        0x404014   0x2                 12  ( 0,  7,  6, 16)
+17   3    thread finish   seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  6, 17)
+HASH 2496776763
+------------------------------------------------------------------------------------
+
+Pending promises:
+ [P0] Promised value 0x2, first read from thread 2, available threads to resolve: (none)
+
+Program output from execution 24:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Bug report: 5 bugs detected
+  [BUG] Program has hit assertion in file cdschecker_tests/final_spsc_reuse.cc at line 36
+
+  [BUG] Data race detected @ address 0x40401c:
+    Access 1: write in thread  2 @ clock   9
+    Access 2:  read in thread  3 @ clock  10
+  [BUG] Data race detected @ address 0x40401d:
+    Access 1: write in thread  2 @ clock   9
+    Access 2:  read in thread  3 @ clock  10
+  [BUG] Data race detected @ address 0x40401e:
+    Access 1: write in thread  2 @ clock   9
+    Access 2:  read in thread  3 @ clock  10
+  [BUG] Data race detected @ address 0x40401f:
+    Access 1: write in thread  2 @ clock   9
+    Access 2:  read in thread  3 @ clock  10
+
+Execution trace 24: DETECTED BUG(S)
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x2                 12  ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 10)
+11   2    atomic write    release        0x404014   0x3                     ( 0,  4, 11)
+12   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 12)
+HASH 1115343787
+------------------------------------------------------------------------------------
+
+Program output from execution 25:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 25: INFEASIBLE: [failed promise][unresolved promise]
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7da56af4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7da56a34b6e8   0x7da56a34b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7da56af4dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7da56a34b6f0   0x7da56a34b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7da56af4e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     relaxed        0x404014   0x2                 P0  ( 0,  4,  9)
+10   2    atomic write    release        0x404014   0x3                     ( 0,  4, 10)
+11   3    atomic read     acquire        0x404014   0x3                 10  ( 0,  7, 10, 11)
+HASH 770799145
+------------------------------------------------------------------------------------
+
+Pending promises:
+ [P0] Promised value 0x2, first read from thread 2, available threads to resolve: [3]
+
+******* Model-checking complete: *******
+Number of complete, bug-free executions: 3
+Number of redundant executions: 1
+Number of buggy executions: 4
+Number of infeasible executions: 17
+Total executions: 25
+Total nodes created: 80

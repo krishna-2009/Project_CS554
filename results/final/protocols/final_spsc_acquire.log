@@ -1,0 +1,655 @@
+Program output from execution 1:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 1:
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     acquire        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   2    atomic read     acquire        0x404014   0x1                 6   ( 0,  4, 11)
+12   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 12)
+13   2    thread finish   seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4, 13)
+14   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0, 14)
+15   1    thread join     seq_cst  0x7c8a2854dc00   0x2                     ( 0, 15, 13)
+16   1    thread join     seq_cst  0x7c8a2854e020   0x3                     ( 0, 16, 13, 14)
+17   1    atomic write    relaxed        0x404018   0x535044                ( 0, 17, 13, 14)
+18   1    thread finish   seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0, 18, 13, 14)
+HASH 1346471015
+------------------------------------------------------------------------------------
+
+Program output from execution 2:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 2:
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     acquire        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   2    atomic read     acquire        0x404014   0x1                 6   ( 0,  4, 11)
+12   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 12)
+13   2    thread finish   seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4, 13)
+14   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 14)
+15   1    thread join     seq_cst  0x7c8a2854dc00   0x2                     ( 0, 15, 13)
+16   3    atomic read     acquire        0x404014   0x2                 14  ( 0,  7,  6, 16)
+17   3    atomic read     acquire        0x404014   0x2                 14  ( 0,  7,  6, 17)
+18   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  6, 18)
+19   1    thread join     seq_cst  0x7c8a2854e020   0x3                     ( 0, 19, 13, 18)
+20   1    atomic write    relaxed        0x404018   0x535045                ( 0, 20, 13, 18)
+21   1    thread finish   seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0, 21, 13, 18)
+HASH 1799201018
+------------------------------------------------------------------------------------
+
+Program output from execution 3:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 3: SLEEP-SET REDUNDANT
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     acquire        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 11)
+12   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0, 12)
+HASH 1115343463
+------------------------------------------------------------------------------------
+
+Program output from execution 4:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 4:
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     acquire        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 11)
+12   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 12)
+13   2    atomic read     acquire        0x404014   0x2                 12  ( 0,  7, 13, 12)
+14   3    atomic read     acquire        0x404014   0x2                 12  ( 0,  7,  6, 14)
+15   2    atomic write    release        0x404014   0x3                     ( 0,  7, 15, 12)
+16   3    atomic read     acquire        0x404014   0x3                 15  ( 0,  7, 15, 16)
+17   2    thread finish   seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  7, 17, 12)
+18   3    atomic write    release        0x404014   0x4                     ( 0,  7, 15, 18)
+19   1    thread join     seq_cst  0x7c8a2854dc00   0x2                     ( 0, 19, 17, 12)
+20   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7, 15, 20)
+21   1    thread join     seq_cst  0x7c8a2854e020   0x3                     ( 0, 21, 17, 20)
+22   1    atomic write    relaxed        0x404018   0x53504a                ( 0, 22, 17, 20)
+23   1    thread finish   seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0, 23, 17, 20)
+HASH 2094267161
+------------------------------------------------------------------------------------
+
+Program output from execution 5:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 5:
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     acquire        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 11)
+12   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 12)
+13   2    atomic read     acquire        0x404014   0x2                 12  ( 0,  7, 13, 12)
+14   3    atomic read     acquire        0x404014   0x2                 12  ( 0,  7,  6, 14)
+15   2    atomic write    release        0x404014   0x3                     ( 0,  7, 15, 12)
+16   3    atomic read     acquire        0x404014   0x2                 12  ( 0,  7,  6, 16)
+17   2    thread finish   seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  7, 17, 12)
+18   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  6, 18)
+19   1    thread join     seq_cst  0x7c8a2854dc00   0x2                     ( 0, 19, 17, 12)
+20   1    thread join     seq_cst  0x7c8a2854e020   0x3                     ( 0, 20, 17, 18)
+21   1    atomic write    relaxed        0x404018   0x535049                ( 0, 21, 17, 18)
+22   1    thread finish   seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0, 22, 17, 18)
+HASH 1676508003
+------------------------------------------------------------------------------------
+
+Program output from execution 6:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 6:
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     acquire        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 11)
+12   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 12)
+13   2    atomic read     acquire        0x404014   0x2                 12  ( 0,  7, 13, 12)
+14   2    atomic write    release        0x404014   0x3                     ( 0,  7, 14, 12)
+15   3    atomic read     acquire        0x404014   0x3                 14  ( 0,  7, 14, 15)
+16   2    thread finish   seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  7, 16, 12)
+17   3    atomic write    release        0x404014   0x4                     ( 0,  7, 14, 17)
+18   1    thread join     seq_cst  0x7c8a2854dc00   0x2                     ( 0, 18, 16, 12)
+19   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7, 14, 19)
+20   1    thread join     seq_cst  0x7c8a2854e020   0x3                     ( 0, 20, 16, 19)
+21   1    atomic write    relaxed        0x404018   0x53504a                ( 0, 21, 16, 19)
+22   1    thread finish   seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0, 22, 16, 19)
+HASH 827017097
+------------------------------------------------------------------------------------
+
+Program output from execution 7:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 7: SLEEP-SET REDUNDANT
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     acquire        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 11)
+12   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 12)
+13   3    atomic read     acquire        0x404014   0x2                 12  ( 0,  7,  6, 13)
+14   3    atomic read     acquire        0x404014   0x2                 12  ( 0,  7,  6, 14)
+15   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  6, 15)
+HASH 982170402
+------------------------------------------------------------------------------------
+
+Program output from execution 8:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 8:
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     acquire        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 10)
+11   2    atomic read     acquire        0x404014   0x1                 6   ( 0,  4, 11)
+12   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 12)
+13   2    thread finish   seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4, 13)
+14   3    atomic read     acquire        0x404014   0x2                 12  ( 0,  7,  6, 14)
+15   1    thread join     seq_cst  0x7c8a2854dc00   0x2                     ( 0, 15, 13)
+16   3    atomic read     acquire        0x404014   0x2                 12  ( 0,  7,  6, 16)
+17   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  6, 17)
+18   1    thread join     seq_cst  0x7c8a2854e020   0x3                     ( 0, 18, 13, 17)
+19   1    atomic write    relaxed        0x404018   0x535045                ( 0, 19, 13, 17)
+20   1    thread finish   seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0, 20, 13, 17)
+HASH 280617023
+------------------------------------------------------------------------------------
+
+Program output from execution 9:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 9:
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     acquire        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 10)
+11   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 11)
+12   2    atomic read     acquire        0x404014   0x2                 11  ( 0,  7, 12, 11)
+13   3    atomic read     acquire        0x404014   0x2                 11  ( 0,  7,  6, 13)
+14   2    atomic write    release        0x404014   0x3                     ( 0,  7, 14, 11)
+15   3    atomic read     acquire        0x404014   0x3                 14  ( 0,  7, 14, 15)
+16   2    thread finish   seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  7, 16, 11)
+17   3    atomic write    release        0x404014   0x4                     ( 0,  7, 14, 17)
+18   1    thread join     seq_cst  0x7c8a2854dc00   0x2                     ( 0, 18, 16, 11)
+19   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7, 14, 19)
+20   1    thread join     seq_cst  0x7c8a2854e020   0x3                     ( 0, 20, 16, 19)
+21   1    atomic write    relaxed        0x404018   0x53504a                ( 0, 21, 16, 19)
+22   1    thread finish   seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0, 22, 16, 19)
+HASH 88811197
+------------------------------------------------------------------------------------
+
+Program output from execution 10:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 10:
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     acquire        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 10)
+11   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 11)
+12   2    atomic read     acquire        0x404014   0x2                 11  ( 0,  7, 12, 11)
+13   3    atomic read     acquire        0x404014   0x2                 11  ( 0,  7,  6, 13)
+14   2    atomic write    release        0x404014   0x3                     ( 0,  7, 14, 11)
+15   3    atomic read     acquire        0x404014   0x2                 11  ( 0,  7,  6, 15)
+16   2    thread finish   seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  7, 16, 11)
+17   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  6, 17)
+18   1    thread join     seq_cst  0x7c8a2854dc00   0x2                     ( 0, 18, 16, 11)
+19   1    thread join     seq_cst  0x7c8a2854e020   0x3                     ( 0, 19, 16, 17)
+20   1    atomic write    relaxed        0x404018   0x535049                ( 0, 20, 16, 17)
+21   1    thread finish   seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0, 21, 16, 17)
+HASH 11338305
+------------------------------------------------------------------------------------
+
+Program output from execution 11:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 11:
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     acquire        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 10)
+11   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 11)
+12   2    atomic read     acquire        0x404014   0x2                 11  ( 0,  7, 12, 11)
+13   2    atomic write    release        0x404014   0x3                     ( 0,  7, 13, 11)
+14   3    atomic read     acquire        0x404014   0x3                 13  ( 0,  7, 13, 14)
+15   2    thread finish   seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  7, 15, 11)
+16   3    atomic write    release        0x404014   0x4                     ( 0,  7, 13, 16)
+17   1    thread join     seq_cst  0x7c8a2854dc00   0x2                     ( 0, 17, 15, 11)
+18   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7, 13, 18)
+19   1    thread join     seq_cst  0x7c8a2854e020   0x3                     ( 0, 19, 15, 18)
+20   1    atomic write    relaxed        0x404018   0x53504a                ( 0, 20, 15, 18)
+21   1    thread finish   seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0, 21, 15, 18)
+HASH 1434122672
+------------------------------------------------------------------------------------
+
+Program output from execution 12:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 12: SLEEP-SET REDUNDANT
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     acquire        0x404014   0x1                 6   ( 0,  4,  9)
+10   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 10)
+11   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 11)
+12   3    atomic read     acquire        0x404014   0x2                 11  ( 0,  7,  6, 12)
+13   3    atomic read     acquire        0x404014   0x2                 11  ( 0,  7,  6, 13)
+14   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  6, 14)
+HASH 3704106959
+------------------------------------------------------------------------------------
+
+Program output from execution 13:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 13: SLEEP-SET REDUNDANT
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    2    atomic read     acquire        0x404014   0x1                 6   ( 0,  4,  9)
+10   2    atomic read     acquire        0x404014   0x1                 6   ( 0,  4, 10)
+11   2    thread finish   seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4, 11)
+12   1    thread join     seq_cst  0x7c8a2854dc00   0x2                     ( 0, 12, 11)
+HASH 1115347147
+------------------------------------------------------------------------------------
+
+Program output from execution 14:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 14: SLEEP-SET REDUNDANT
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0,  9)
+10   3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0, 10)
+11   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0, 11)
+HASH 770795199
+------------------------------------------------------------------------------------
+
+Program output from execution 15:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 15:
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0,  9)
+10   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 10)
+11   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 11)
+12   2    atomic read     acquire        0x404014   0x2                 11  ( 0,  7, 12, 11)
+13   3    atomic read     acquire        0x404014   0x2                 11  ( 0,  7,  6, 13)
+14   2    atomic write    release        0x404014   0x3                     ( 0,  7, 14, 11)
+15   3    atomic read     acquire        0x404014   0x3                 14  ( 0,  7, 14, 15)
+16   2    thread finish   seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  7, 16, 11)
+17   3    atomic write    release        0x404014   0x4                     ( 0,  7, 14, 17)
+18   1    thread join     seq_cst  0x7c8a2854dc00   0x2                     ( 0, 18, 16, 11)
+19   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7, 14, 19)
+20   1    thread join     seq_cst  0x7c8a2854e020   0x3                     ( 0, 20, 16, 19)
+21   1    atomic write    relaxed        0x404018   0x53504a                ( 0, 21, 16, 19)
+22   1    thread finish   seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0, 22, 16, 19)
+HASH 1752036560
+------------------------------------------------------------------------------------
+
+Program output from execution 16:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 16:
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0,  9)
+10   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 10)
+11   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 11)
+12   2    atomic read     acquire        0x404014   0x2                 11  ( 0,  7, 12, 11)
+13   3    atomic read     acquire        0x404014   0x2                 11  ( 0,  7,  6, 13)
+14   2    atomic write    release        0x404014   0x3                     ( 0,  7, 14, 11)
+15   3    atomic read     acquire        0x404014   0x2                 11  ( 0,  7,  6, 15)
+16   2    thread finish   seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  7, 16, 11)
+17   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  6, 17)
+18   1    thread join     seq_cst  0x7c8a2854dc00   0x2                     ( 0, 18, 16, 11)
+19   1    thread join     seq_cst  0x7c8a2854e020   0x3                     ( 0, 19, 16, 17)
+20   1    atomic write    relaxed        0x404018   0x535049                ( 0, 20, 16, 17)
+21   1    thread finish   seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0, 21, 16, 17)
+HASH 1168724484
+------------------------------------------------------------------------------------
+
+Program output from execution 17:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 17:
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0,  9)
+10   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 10)
+11   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 11)
+12   2    atomic read     acquire        0x404014   0x2                 11  ( 0,  7, 12, 11)
+13   2    atomic write    release        0x404014   0x3                     ( 0,  7, 13, 11)
+14   3    atomic read     acquire        0x404014   0x3                 13  ( 0,  7, 13, 14)
+15   2    thread finish   seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  7, 15, 11)
+16   3    atomic write    release        0x404014   0x4                     ( 0,  7, 13, 16)
+17   1    thread join     seq_cst  0x7c8a2854dc00   0x2                     ( 0, 17, 15, 11)
+18   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7, 13, 18)
+19   1    thread join     seq_cst  0x7c8a2854e020   0x3                     ( 0, 19, 15, 18)
+20   1    atomic write    relaxed        0x404018   0x53504a                ( 0, 20, 15, 18)
+21   1    thread finish   seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0, 21, 15, 18)
+HASH 276736501
+------------------------------------------------------------------------------------
+
+Program output from execution 18:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 18: SLEEP-SET REDUNDANT
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    3    atomic read     acquire        0x404014   0                   2   ( 0,  7,  0,  9)
+10   3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6, 10)
+11   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 11)
+12   3    atomic read     acquire        0x404014   0x2                 11  ( 0,  7,  6, 12)
+13   3    atomic read     acquire        0x404014   0x2                 11  ( 0,  7,  6, 13)
+14   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  6, 14)
+HASH 3706650018
+------------------------------------------------------------------------------------
+
+Program output from execution 19:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 19:
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6,  9)
+10   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 10)
+11   2    atomic read     acquire        0x404014   0x2                 10  ( 0,  7, 11, 10)
+12   3    atomic read     acquire        0x404014   0x2                 10  ( 0,  7,  6, 12)
+13   2    atomic write    release        0x404014   0x3                     ( 0,  7, 13, 10)
+14   3    atomic read     acquire        0x404014   0x3                 13  ( 0,  7, 13, 14)
+15   2    thread finish   seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  7, 15, 10)
+16   3    atomic write    release        0x404014   0x4                     ( 0,  7, 13, 16)
+17   1    thread join     seq_cst  0x7c8a2854dc00   0x2                     ( 0, 17, 15, 10)
+18   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7, 13, 18)
+19   1    thread join     seq_cst  0x7c8a2854e020   0x3                     ( 0, 19, 15, 18)
+20   1    atomic write    relaxed        0x404018   0x53504a                ( 0, 20, 15, 18)
+21   1    thread finish   seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0, 21, 15, 18)
+HASH 1400817846
+------------------------------------------------------------------------------------
+
+Program output from execution 20:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 20:
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6,  9)
+10   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 10)
+11   2    atomic read     acquire        0x404014   0x2                 10  ( 0,  7, 11, 10)
+12   3    atomic read     acquire        0x404014   0x2                 10  ( 0,  7,  6, 12)
+13   2    atomic write    release        0x404014   0x3                     ( 0,  7, 13, 10)
+14   3    atomic read     acquire        0x404014   0x2                 10  ( 0,  7,  6, 14)
+15   2    thread finish   seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  7, 15, 10)
+16   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  6, 16)
+17   1    thread join     seq_cst  0x7c8a2854dc00   0x2                     ( 0, 17, 15, 10)
+18   1    thread join     seq_cst  0x7c8a2854e020   0x3                     ( 0, 18, 15, 16)
+19   1    atomic write    relaxed        0x404018   0x535049                ( 0, 19, 15, 16)
+20   1    thread finish   seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0, 20, 15, 16)
+HASH 797426480
+------------------------------------------------------------------------------------
+
+Program output from execution 21:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 21:
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6,  9)
+10   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 10)
+11   2    atomic read     acquire        0x404014   0x2                 10  ( 0,  7, 11, 10)
+12   2    atomic write    release        0x404014   0x3                     ( 0,  7, 12, 10)
+13   3    atomic read     acquire        0x404014   0x3                 12  ( 0,  7, 12, 13)
+14   2    thread finish   seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  7, 14, 10)
+15   3    atomic write    release        0x404014   0x4                     ( 0,  7, 12, 15)
+16   1    thread join     seq_cst  0x7c8a2854dc00   0x2                     ( 0, 16, 14, 10)
+17   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7, 12, 17)
+18   1    thread join     seq_cst  0x7c8a2854e020   0x3                     ( 0, 18, 14, 17)
+19   1    atomic write    relaxed        0x404018   0x53504a                ( 0, 19, 14, 17)
+20   1    thread finish   seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0, 20, 14, 17)
+HASH 2070985416
+------------------------------------------------------------------------------------
+
+Program output from execution 22:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Execution trace 22: SLEEP-SET REDUNDANT
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7c8a2854d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404014   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x404018   0                       ( 0,  3)
+4    1    thread create   seq_cst  0x7c8a2794b6e8   0x7c8a2794b680          ( 0,  4)
+5    2    thread start    seq_cst  0x7c8a2854dc00   0xdeadbeef              ( 0,  4,  5)
+6    2    atomic write    release        0x404014   0x1                     ( 0,  4,  6)
+7    1    thread create   seq_cst  0x7c8a2794b6f0   0x7c8a2794b680          ( 0,  7)
+8    3    thread start    seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  0,  8)
+9    3    atomic read     acquire        0x404014   0x1                 6   ( 0,  7,  6,  9)
+10   3    atomic write    release        0x404014   0x2                     ( 0,  7,  6, 10)
+11   3    atomic read     acquire        0x404014   0x2                 10  ( 0,  7,  6, 11)
+12   3    atomic read     acquire        0x404014   0x2                 10  ( 0,  7,  6, 12)
+13   3    thread finish   seq_cst  0x7c8a2854e020   0xdeadbeef              ( 0,  7,  6, 13)
+HASH 1370010655
+------------------------------------------------------------------------------------
+
+******* Model-checking complete: *******
+Number of complete, bug-free executions: 15
+Number of redundant executions: 7
+Number of buggy executions: 0
+Number of infeasible executions: 0
+Total executions: 22
+Total nodes created: 166

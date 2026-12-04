@@ -1,0 +1,341 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!50!black,linkcolor=blue!50!black,citecolor=black]{hyperref}
+\hypersetup{pdftitle={Analyzing and Restoring Mutual Exclusion Across Memory Models},pdfauthor={Krishna Riteshkumar Patel}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\rel}[1]{\mathrel{\xrightarrow{\mathrm{#1}}}}
+\newcommand{\turn}{\mathit{turn}}
+\newcommand{\flag}{\mathit{flag}}
+\newcommand{\hb}{\mathit{hb}}
+\newcommand{\mo}{\mathit{mo}}
+\input{final_results.tex}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Analyzing and Restoring Mutual Exclusion\\[3pt]
+Across Memory Models}\par\smallskip
+{\large CS 554 Final Project}\par\medskip
+Krishna Riteshkumar Patel (UIN: 670178497)\\
+University of Illinois Chicago \enspace $\cdot$ \enspace Fall 2026\\
+\href{https://github.com/krishna-2009/Project_CS554}{GitHub repository and reproduction instructions}
+\end{center}
+
+\begin{abstract}
+Peterson's lock relies on ordering between a flag store, a turn assignment,
+and the reads that decide admission. An exhaustive finite comparison under
+SC, x86-TSO, RA, and SRA shows that replacing the turn assignment with an
+acquire-release exchange recovers exactly the seven SC guard projections of
+the tested entry fragment. A proof derives this equality from the
+modification order of \code{turn}, the exchange's reads-from edge, and
+coherence. A shared exchange at a different location removes the both-zero
+flag pattern but leaves two admission failures under RA and SRA. Additional
+CDSChecker experiments cover repeated Peterson attempts, the full Dekker
+control flow, RMW locks, a fixed-reader grace period, and SPSC slot reuse.
+\end{abstract}
+
+\section{Question and predictions}
+A lock requires an admission rule and an ordering mechanism for data passed
+between owners. The question here is which edges provide each guarantee when
+ordinary accesses become weaker than sequentially consistent accesses.
+The project starts with the two-thread Peterson and Dekker doorway patterns,
+then varies the location and ordering of synchronization operations while
+keeping the property under test explicit.
+
+The check-in already established that an x86 fence repairs the finite TSO
+Peterson doorway and that an exchange on \code{turn} eliminates the admission
+failure under the modeled settings. The instructor suggested testing whether
+the exchange gives SC behavior. The final experiments therefore compare
+\emph{all four guard register values} with the SC reference, and save the
+results of controls that retain exchange atomicity but change synchronization.
+Table~\ref{tab:predictions} states the expectations used for the final stage.
+The baseline expectations are retrospective interpretations of the check-in.
+The extension prediction files were written before running those extensions.
+
+\begin{table}[htbp]
+\small\centering
+\caption{Predictions and their reasoning before the final-stage runs.}
+\label{tab:predictions}
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}X@{}}
+\toprule
+Experiment & Expected result and mechanism \\
+\midrule
+Plain Peterson & SC excludes dual admission. Weaker models permit stale flags across a store followed by a load. \\
+MFENCE / dummy RMW & MFENCE restores the tested TSO ordering. A shared dummy exchange orders the two updates but may leave a different order for the plain \code{turn} stores. \\
+Turn exchange & An acquire-release update on \code{turn} should recover the SC guard projections. Relaxed order retains atomicity while dropping flag publication between the exchangers. \\
+Repeated locks & Weak Peterson and Dekker controls expose payload or admission failures. Correctly ordered variants should pass the bounded safety assertions. \\
+Publication and reuse & Release/acquire carries payload data and reader completion. A relaxed completion or reuse observation can leave conflicting payload accesses unordered. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Models and methodology}
+SC admits a single interleaving preserving program order and reading the most
+recent write to each location. The pinned herdtools7 SC and TSO models are
+upstream files. The TSO reference implementation models per-thread FIFO store
+buffers with store forwarding and drains for MFENCE. A load of a different
+location can complete before the issuing thread's buffered store becomes
+visible to other threads \cite{x86,herd}. Eight complete SC/TSO register sets
+match the independent finite operational checker.
+
+RA and SRA are abstract release/acquire models following Lahav et al.\
+\cite{sra}. The parser uses x86 litmus syntax to produce events. In the
+abstract interpretation, ordinary writes release, reads acquire, and exchange
+updates both acquire and release. With program order $\mathit{po}$, internal
+read-to-write update edges $\mathit{rmw}$, and reads-from $\mathit{rf}$, the
+implementation computes
+\[
+  \mathit{sb}=\mathit{po}\cup\mathit{rmw},\qquad
+  \hb=(\mathit{sb}\cup\mathit{rf})^+ .
+\]
+RA checks acyclicity of $\mathit{sb}\cup\mathit{rf}$ and, at each location,
+acyclicity of restricted $\hb$ together with coherence $\mathit{co}$ and
+from-read $\mathit{fr}$. Here $\mathit{fr}=\mathit{rf}^{-1};\mathit{co}$.
+The separate atomicity constraint rules out a competing modification between
+the read and write halves of an update. SRA additionally requires
+$\hb\cup\mathit{co}$ to be acyclic. The RA/SRA calibration includes store
+buffering, message passing, and 2+2W. In 2+2W, RA admits a pair of cross-location
+coherence choices whose combined cycle SRA excludes. MFENCE variants are
+executed under SC and x86-TSO, where the instruction is modeled.
+
+Herd enumerates finite event graphs. A positive witness satisfies the
+queried condition. A register projection records the selected register values
+and can collapse multiple graphs. Matching the counts of projections alone
+could miss a difference, so the final comparison tests set equality explicitly.
+The language experiments use the pinned CDSChecker implementation of the
+older C11/C++11 model \cite{cds}. They include conventional guard control flow
+and use \code{librace.h} for non-atomic payload accesses. The checker reports
+complete, buggy, redundant, and infeasible candidates. Diagnostic messages may
+repeat for a single execution. Candidate totals include infeasible exploration.
+
+\section{Peterson under SC, TSO, RA, and SRA}
+The bounded entry fragment runs once per thread. Thread $i$ writes
+$\flag_i=1$, sets $\turn=1-i$, reads the other flag into $a_i$, and reads
+$\turn$ into $t_i$. The violation predicate is
+\[
+ (a_0=0\lor t_0=0)\land(a_1=0\lor t_1=1).
+\]
+Both reads are unconditional. A successful guard has no unlock in this test,
+so both successful decisions are conflicting admissions. The both-zero
+condition $a_0=a_1=0$ checks a proper subset of those admissions.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Baseline positive execution witnesses under each model. A dash indicates an unevaluated pair.}
+\label{tab:herd}
+\BaselineHerdTable
+\end{table}
+
+With plain stores, each thread can miss the other's flag under TSO while its
+own writes remain buffered. Under SC the both-zero case would require
+$W(\flag_0,1)<R(\flag_1,0)<W(\flag_1,1)<R(\flag_0,0)<W(\flag_0,1)$.
+The store-to-read inequalities are program order and the read-to-store
+inequalities follow from observing the initial values. With MFENCE the
+buffered writes must become visible before the guard and the tested TSO
+admission failure disappears. Table~\ref{tab:herd} includes the Dekker
+initial doorway, which exposes the same store-buffering pattern.
+
+A shared dummy exchange after the plain turn store removes both-zero
+observations under RA/SRA. Its predecessor edge carries a flag store to one
+of the guard reads, but a thread that sees the raised flag can still pass via
+the turn test. For example, $(a_0,t_0,a_1,t_1)=(0,1,1,1)$ lets thread~0 pass
+on its flag observation and thread~1 on its turn observation. The
+corresponding modification order for $\turn$ places the store of 0 before
+that of 1. The shared dummy updates are ordered the other way across the two
+threads. A cycle exists when one adds both coherence and from-read to
+program order, as sketched in Figure~\ref{fig:dummycycle}. The extra SRA
+constraint on $\hb\cup\mathit{co}$ omits the from-read edge at the end of
+this cycle. Each location's coherence condition can still hold.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=9mm and 15mm, every node/.style={font=\small},
+  event/.style={draw,rounded corners=2pt,inner sep=5pt}, >=Stealth]
+\node[event] (f1) {$T_1:W(\flag_1,1)$};
+\node[event,right=of f1] (t1) {$T_1:W(\turn,0)$};
+\node[event,below=of t1] (t0) {$T_0:W(\turn,1)$};
+\node[event,below=of f1] (r) {$T_0:R(\flag_1,0)$};
+\draw[->] (f1) -- node[above] {$po$} (t1);
+\draw[->] (t1) -- node[right] {$co$} (t0);
+\draw[->] (t0) -- node[below] {$hb$} (r);
+\draw[->,dashed] (r) -- node[left] {$fr$} (f1);
+\end{tikzpicture}
+\caption{Projected cycle of an admitted RA/SRA dummy-exchange witness. The full witness, including dummy updates and reads-from edges, is available in the repository.}
+\label{fig:dummycycle}
+\end{figure}
+
+\section{Why exchanging the turn works}
+Let A be the first worker in the modification order of \code{turn}, and B
+the second. A read-modify-write reads the immediately preceding modification
+of its location \cite{cpp}. B's exchange therefore reads A's exchange. When
+both exchanges are acquire-release, B acquires A's earlier flag store. In
+symbols, if $X_A,X_B$ are the exchanges and $R_B$ is B's read of A's flag,
+\[
+  W(\flag_A,1)\rel{po}X_A\rel{sw}X_B\rel{po}R_B(\flag_A).
+\]
+Write--read coherence forces the flag read to return 1. B's next load of
+\code{turn} follows its own exchange and must see that exchange, since it is
+the last modification. This value is A's identity. Both conditions of B's
+wait expression are true, and B cannot enter.
+
+Only A's two observations can vary. Each flag value (0 or 1) can be paired
+with each turn value under SC. For example, B can set its flag and exchange
+between A's two reads to produce the pair that sees a clear flag and B's turn
+value. Placing B's flag store before A's reads and B's exchange after them
+gives the pair that sees a raised flag and A's turn value. Placing both of B's
+operations on either side of both A reads gives the other two pairs. Each
+analyzed model admits these SC schedules. Each choice of B yields four possible guard projections. The choices share the
+projection in which both workers wait, yielding seven total. This proves the
+projected equality for the stated one-exchange-per-worker program. The
+reasoning uses the order of a single modification location plus its
+reads-from synchronization.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Distinct Peterson guard projections. Each model is compared with the plain SC guard set.}
+\label{tab:projections}
+\ProjectionTable
+\end{table}
+
+Table~\ref{tab:projections} reports complete set comparisons. Each variant
+contains all seven SC projections and the numbers in parentheses give the
+additional projections. The turn exchange has eight allowed execution
+witnesses under RA and SRA and ten under SC and TSO. Those witnesses yield
+the same register set. The
+separate-location store-buffering control also checks the limits of the
+argument. Each thread has an acquire-release exchange, but each uses its own
+dummy location, so the exchanges carry no cross-thread reads-from edge. The
+both-zero result remains reachable under RA/SRA. The matched shared-location
+variant excludes it. On x86-TSO, both exchange variants act as ordered locked
+updates and exclude the control outcome. Table~\ref{tab:controls} gives the positive counts.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Store-buffering control. Positive witnesses have both loads return zero.}
+\label{tab:controls}
+\ControlTable
+\end{table}
+
+\section{Language-level lock experiments}
+The CDSChecker cases use two workers. Peterson's one-pass entry observations
+keep each decision thread-local until join, avoiding a monitor on the hot
+path. The repeated tests use finite guard budgets and release between
+successful acquisitions. Payload access is instrumented to test both
+ownership-related observations and visibility between owners. Dekker's
+extended program includes turn arbitration, withdrawal of the flag, waiting
+for turn, reassertion, retry, critical section, and exit. Finite budgets
+bound the waiting paths. Table~\ref{tab:locks} reports the extension outcomes.
+
+\begin{table}[htbp]
+\centering\small
+\caption{CDSChecker lock extensions. Total includes redundant and infeasible candidates.}
+\label{tab:locks}
+\LockTable
+\end{table}
+
+\LockFindings
+
+The relaxed exchange witness shows the second RMW reading from the first
+while both acquire flag reads take their values from initialization. The
+short-circuit guards pass without reading \code{turn}. The acquire-release
+control changes only the order of the exchange operations. The repeated and
+Dekker safety runs use the payload check throughout. Buggy executions can
+terminate early, so totals are exploration counts under the stated bounds.
+
+For Dekker under SC, each successful guard observes the opposing flag clear,
+and its own flag stays raised from that observation through the critical
+section. If two critical sections overlapped, the later successful guard
+would have to read the earlier entrant's still-raised flag. This contradicts
+admission under SC. Withdrawal and reassertion occur before the successful
+guard, so the argument applies to the retry path as well. The fenced case
+uses the measured bounded result.
+
+The check-in provides complementary controls. Plain release/acquire and
+relaxed Peterson each had five bad admission candidates among 12, whereas
+the all-seq\_cst admission probe had zero among eight. The bounded TAS and
+ticket harnesses each had zero buggy candidates. TAS relies on the successful
+exchange reading a prior release when ownership changes. For the ticket
+lock, a release advances \code{serving} and the matching acquire permits the
+next owner. An unordered payload conflict is a model-checker data-race
+report and a separate property from a direct overlapping-entry assertion.
+
+\section{Grace-period completion and slot reuse}
+The later tests apply the same synchronization question to data ownership
+rather than admission. The RCU-inspired experiment uses a fixed announced
+reader and one update. It models reclaiming the old node as an instrumented
+overwrite of a still-allocated object. The writer can reclaim after observing
+the reader's quiescent-state announcement. This isolates the grace-period
+edge illustrated by user-mode RCU \cite{sra}.
+
+The SPSC experiment sends two ordered values through the same slot. The
+producer releases each publication for the consumer. Before reuse, the
+consumer releases its completion and the producer acquires it. That second
+edge orders the old read before the next overwrite. A relaxed observation
+can still read the right control value while failing to order the payload
+accesses. Table~\ref{tab:protocols} compares the correctly ordered cases with
+matched weakened observations.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Grace-period and SPSC reuse cases. Coverage confirms the relevant action occurred in a feasible trace.}
+\label{tab:protocols}
+\ProtocolTable
+\end{table}
+
+\ProtocolFindings
+
+\newpage
+\section{Conclusions and limits}
+The turn-exchange result supports a precise version of the check-in feedback:
+this Peterson entry fragment has the same guard outcome set as SC. The
+explanatory edge is an acquire-release reads-from edge between adjacent
+updates on the contested variable. The unexpected check-in dummy-fence
+result shows why blocking the most familiar witness can give a misleading
+impression of safety. The extension controls distinguish two further
+requirements: the updates need to communicate across threads, and the
+language ordering must carry the data protected by that communication.
+
+The tests concern two-thread bounded executions with explicit polling limits.
+The analytical claim covers the one-round guard fragment. Repeated-lock
+results are finite safety checks whose progress evidence consists of feasible
+traces reaching the tested operations. The grace-period model has one known
+reader and one update. The SPSC model has one slot and two items. Arbitrary
+reader registration, repeated grace periods, general queue capacities,
+fairness, and liveness remain outside this scope. The formal RA/SRA `.cat`
+encodings are calibrated abstractions, and CDSChecker findings are specific to
+the recorded tool revision and options.
+
+\section*{Reproduction and AI usage}
+From the repository root, \code{make reproduce-final} runs the finite suites,
+validates their outputs, and builds this report. \code{make final} validates
+saved results and regenerates the PDF. \code{make final-package} builds the
+submission archive. JSON summaries, logs, and witness graphs are under
+\code{results/}. Expected outcomes and experiment bounds are in \code{docs/}.
+
+AI assistance was used to organize the repository, draft and edit reports and
+documentation formatting and layout, implement selected components, and troubleshoot tool setup and scripts.
+
+\begin{thebibliography}{9}
+\bibitem{herd} J. Alglave, L. Maranget, and M. Tautschnig.
+\emph{Herding Cats: Modelling, Simulation, Testing, and Data Mining for Weak
+Memory}. ACM TOPLAS, 2014. Model files and tool from
+\href{https://github.com/herd/herdtools7/tree/1ca343e16a2038e406d1ac674e7e3a1b722b36c7}{herdtools7 7.58}.
+\bibitem{x86} P. Sewell, S. Sarkar, S. Owens, F. Zappa Nardelli, and M. O. Myreen.
+\emph{\href{https://www.cl.cam.ac.uk/~pes20/weakmemory/cacm.pdf}{x86-TSO: A Rigorous and Usable Programmer's Model for x86 Multiprocessors}}.
+Communications of the ACM, 2010.
+\bibitem{sra} O. Lahav, N. Giannarakis, and V. Vafeiadis.
+\emph{\href{https://plv.mpi-sws.org/sra/full.pdf}{Taming Release-Acquire Consistency}}.
+POPL, 2016. See Definitions 4 and 8, Proposition 2, and Section 5.1.
+\bibitem{cds} B. Norris and B. Demsky.
+\emph{CDSChecker: Checking Concurrent Data Structures Written with C/C++ Atomics}.
+OOPSLA, 2013. \href{https://github.com/computersforpeace/model-checker}{Implementation and usage notes}.
+\bibitem{cpp} ISO C++ working draft.
+\href{https://eel.is/c++draft/atomics.order}{[atomics.order]} and
+\href{https://eel.is/c++draft/intro.races}{[intro.races]}.
+\end{thebibliography}
+\end{document}

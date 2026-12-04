@@ -1,0 +1,19 @@
+Test final_peterson_shared_dummy Allowed
+States 9
+0:EAX=0; 0:EBX=0; 1:EAX=1; 1:EBX=0;
+0:EAX=0; 0:EBX=1; 1:EAX=1; 1:EBX=0;
+0:EAX=0; 0:EBX=1; 1:EAX=1; 1:EBX=1;
+0:EAX=1; 0:EBX=0; 1:EAX=0; 1:EBX=0;
+0:EAX=1; 0:EBX=0; 1:EAX=1; 1:EBX=0;
+0:EAX=1; 0:EBX=1; 1:EAX=0; 1:EBX=0;
+0:EAX=1; 0:EBX=1; 1:EAX=0; 1:EBX=1;
+0:EAX=1; 0:EBX=1; 1:EAX=1; 1:EBX=0;
+0:EAX=1; 0:EBX=1; 1:EAX=1; 1:EBX=1;
+Ok
+Witnesses
+Positive: 2 Negative: 10
+Condition exists ((0:EAX=0 \/ 0:EBX=0) /\ (1:EAX=0 \/ 1:EBX=1))
+Observation final_peterson_shared_dummy Sometimes 2 10
+Time final_peterson_shared_dummy 0.05
+Hash=d51e9278e070945337a2678a4effa1ba
+

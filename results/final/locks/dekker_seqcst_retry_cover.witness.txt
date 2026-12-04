@@ -1,0 +1,39 @@
+Program output from execution 5:
+---- BEGIN PROGRAM OUTPUT ----
+---- END PROGRAM OUTPUT   ----
+
+Bug report: 1 bug detected
+  [BUG] Program has hit assertion in file cdschecker_tests/final_dekker.cc at line 88
+
+
+Execution trace 5: DETECTED BUG(S)
+------------------------------------------------------------------------------------
+#    t    Action type     MO       Location         Value               Rf  CV
+------------------------------------------------------------------------------------
+1    1    thread start    seq_cst  0x7fa5d4f4d7e0   0xdeadbeef              ( 0,  1)
+2    1    init atomic     relaxed        0x404018   0                       ( 0,  2)
+3    1    init atomic     relaxed        0x40401c   0                       ( 0,  3)
+4    1    init atomic     relaxed        0x404020   0                       ( 0,  4)
+5    1    thread create   seq_cst  0x7fa5d434b6e0   0x7fa5d434b670          ( 0,  5)
+6    2    thread start    seq_cst  0x7fa5d4f4dc00   0xdeadbeef              ( 0,  5,  6)
+7    2    atomic write    seq_cst        0x404018   0x1                     ( 0,  5,  7)
+8    1    thread create   seq_cst  0x7fa5d434b6e8   0x7fa5d434b670          ( 0,  8)
+9    3    thread start    seq_cst  0x7fa5d4f4e020   0xdeadbeef              ( 0,  8,  0,  9)
+10   2    atomic read     seq_cst        0x40401c   0                   3   ( 0,  5, 10)
+11   3    atomic write    seq_cst        0x40401c   0x1                     ( 0,  8,  0, 11)
+12   3    atomic read     seq_cst        0x404018   0x1                 7   ( 0,  8,  7, 12)
+13   3    atomic read     seq_cst        0x404020   0                   4   ( 0,  8,  7, 13)
+14   2    atomic write    seq_cst        0x404020   0x1                     ( 0,  5, 14)
+15   3    atomic write    seq_cst        0x40401c   0                       ( 0,  8,  7, 15)
+16   2    atomic write    seq_cst        0x404018   0                       ( 0,  5, 16)
+17   3    atomic read     seq_cst        0x404020   0x1                 14  ( 0,  8, 14, 17)
+18   2    thread finish   seq_cst  0x7fa5d4f4dc00   0xdeadbeef              ( 0,  5, 18)
+19   3    atomic write    seq_cst        0x40401c   0x1                     ( 0,  8, 14, 19)
+20   1    thread join     seq_cst  0x7fa5d4f4dc00   0x2                     ( 0, 20, 18)
+21   3    atomic read     seq_cst        0x404018   0                   16  ( 0,  8, 16, 21)
+22   3    atomic write    seq_cst        0x404020   0                       ( 0,  8, 16, 22)
+23   3    atomic write    seq_cst        0x40401c   0                       ( 0,  8, 16, 23)
+24   3    thread finish   seq_cst  0x7fa5d4f4e020   0xdeadbeef              ( 0,  8, 16, 24)
+25   1    thread join     seq_cst  0x7fa5d4f4e020   0x3                     ( 0, 25, 18, 24)
+HASH 1124960865
+------------------------------------------------------------------------------------
